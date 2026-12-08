@@ -1,5 +1,4 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
+@"
 # dependencies
 node_modules/
 
@@ -26,18 +25,29 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
+# macOS / Windows
 .DS_Store
+Thumbs.db
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
 
-example
+# Firebase secrets
+google-services.json
+GoogleService-Info.plist
+serviceAccountKey.json
+
+# IDE
+.vscode/
+.idea/
 
 # generated native folders
 /ios
 /android
+"@ | Set-Content .gitignore
