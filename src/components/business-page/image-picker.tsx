@@ -1,13 +1,14 @@
 import { useState } from "react";
 import {
-    ActivityIndicator,
-    Image,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Alert,
+  Image,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
-// On renomme l'import pour éviter le conflit
 import * as ExpoImagePicker from "expo-image-picker";
 import { COLORS } from "../../constants/theme";
 import { uploadImageToCloudinary } from "../../services/cloudinary.service";
@@ -22,29 +23,42 @@ export function ImagePicker({ onImageUploaded, currentImage }: Props) {
   const [uploading, setUploading] = useState(false);
 
   const pickImage = async () => {
-    // On utilise ExpoImagePicker ici
-    const result = await ExpoImagePicker.launchImageLibraryAsync({
-      mediaTypes: ExpoImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1], // Format carré pour un logo
-      quality: 0.7,
-    });
+    try {
+      const result = await ExpoImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.7,
+      });
 
-    if (!result.canceled && result.assets[0].uri) {
+      if (result.canceled) return;
+      const asset = result.assets[0];
+      if (!asset) throw new Error("Aucune image n'a été sélectionnée.");
+
       setUploading(true);
-      try {
-        const url = await uploadImageToCloudinary(result.assets[0].uri);
-        onImageUploaded(url);
-      } catch (error) {
-        alert("Erreur lors de l'upload de l'image.");
-      } finally {
-        setUploading(false);
+      const url = await uploadImageToCloudinary(asset);
+      onImageUploaded(url);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Erreur lors de l'upload de l'image.";
+      if (Platform.OS === "web") {
+        window.alert(message);
+      } else {
+        Alert.alert("Erreur lors de l'upload", message);
       }
+    } finally {
+      setUploading(false);
     }
   };
 
   return (
-    <Pressable onPress={pickImage} style={styles.container}>
+    <Pressable
+      onPress={pickImage}
+      style={styles.container}
+      disabled={uploading}
+    >
       {currentImage ? (
         <Image source={{ uri: currentImage }} style={styles.image} />
       ) : (
@@ -57,6 +71,11 @@ export function ImagePicker({ onImageUploaded, currentImage }: Props) {
               <Text style={styles.text}>Ajouter</Text>
             </>
           )}
+        </View>
+      )}
+      {uploading && currentImage && (
+        <View style={[StyleSheet.absoluteFill, styles.uploadingOverlay]}>
+          <ActivityIndicator color={COLORS.primary} />
         </View>
       )}
     </Pressable>
@@ -75,6 +94,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   image: { width: "100%", height: "100%" },
+  uploadingOverlay: {
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.7)",
+  },
   placeholder: {
     width: "100%",
     height: "100%",

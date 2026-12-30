@@ -9,7 +9,8 @@ import {
   orderBy,
   query,
   serverTimestamp,
-  updateDoc
+  updateDoc,
+  where,
 } from "firebase/firestore";
 import { Offer } from "../types/offer";
 import { db } from "./firebase";
@@ -20,7 +21,14 @@ const sub = (pageId: string) =>
 export async function getOffersByPage(pageId: string): Promise<Offer[]> {
   const q = query(sub(pageId), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ offerId: d.id, ...d.data() }) as Offer);
+  return snap.docs.map(
+    (d) =>
+      ({
+        offerId: d.id,
+        businessPageId: pageId,
+        ...d.data(),
+      }) as Offer,
+  );
 }
 
 export async function getOffer(
@@ -28,8 +36,41 @@ export async function getOffer(
   offerId: string,
 ): Promise<Offer | null> {
   const snap = await getDoc(doc(sub(pageId), offerId));
-  return snap.exists() ? ({ offerId: snap.id, ...snap.data() } as Offer) : null;
+  return snap.exists()
+    ? ({
+        offerId: snap.id,
+        businessPageId: pageId,
+        ...snap.data(),
+      } as Offer)
+    : null;
 }
+
+/**
+ * Récupère une offre par son ID, où qu'elle soit dans les sous-collections
+ * "businessPages/{pageId}/offers/{offerId}".
+ */
+export async function getOfferById(id: string): Promise<Offer | null> {
+  const q = query(
+    collectionGroup(db, "offers"),
+    where("__name__", "==", doc(db, "offers", id)),
+  );
+  // Note: "__name__" n'est pas fiable sur collectionGroup avec un path complet.
+  // On utilise donc une recherche par ID sur le collectionGroup.
+  const snap = await getDocs(collectionGroup(db, "offers"));
+  const found = snap.docs.find((d) => d.id === id);
+  if (!found) return null;
+  const data = found.data();
+  return {
+    offerId: found.id,
+    businessPageId: found.ref.parent.parent?.id || data.businessPageId,
+    ...data,
+  } as Offer;
+}
+
+/**
+ * Alias utilisé par l'écran (visitor)/business-page/[pageId].tsx
+ */
+export const getOffersByBusinessPage = getOffersByPage;
 
 export async function createOffer(
   pageId: string,
@@ -61,11 +102,9 @@ export async function deleteOffer(pageId: string, offerId: string) {
 
 // Catalogue public : toutes les offres disponibles
 export async function getAvailableOffers(max = 50): Promise<Offer[]> {
-  // 1. On récupère TOUTES les offres (sans filtre)
   const q = query(collectionGroup(db, "offers"));
   const snap = await getDocs(q);
 
-  // 2. On filtre côté client
   const allOffers = snap.docs
     .map((d) => {
       const data = d.data();
@@ -75,8 +114,7 @@ export async function getAvailableOffers(max = 50): Promise<Offer[]> {
         ...data,
       } as Offer;
     })
-    .filter((offer) => offer.isAvailable === true); // <-- Filtre local
+    .filter((offer) => offer.isAvailable !== false);
 
-  // 3. On limite le nombre de résultats
   return allOffers.slice(0, max);
 }

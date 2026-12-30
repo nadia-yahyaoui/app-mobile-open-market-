@@ -1,15 +1,15 @@
 import {
-    addDoc,
-    collection,
-    doc,
-    getDoc,
-    getDocs,
-    orderBy,
-    query,
-    serverTimestamp,
-    updateDoc,
-    where,
-    writeBatch,
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc,
+  where,
+  writeBatch,
 } from "firebase/firestore";
 import { Order, OrderStatus } from "../types/order";
 import { db } from "./firebase";
@@ -32,6 +32,11 @@ export async function getOrder(orderId: string): Promise<Order | null> {
   return snap.exists() ? ({ orderId: snap.id, ...snap.data() } as Order) : null;
 }
 
+export const getOrderById = async (id: string) => {
+  const snap = await getDoc(doc(db, "orders", id));
+  return { orderId: snap.id, ...snap.data() } as Order;
+};
+
 export async function getClientOrders(clientId: string): Promise<Order[]> {
   const q = query(
     collection(db, COL),
@@ -42,14 +47,22 @@ export async function getClientOrders(clientId: string): Promise<Order[]> {
   return snap.docs.map((d) => ({ orderId: d.id, ...d.data() }) as Order);
 }
 
-export async function getProfileOrders(profileId: string): Promise<Order[]> {
+export async function getPageOrders(
+  pageId: string,
+  ownerUserId: string,
+): Promise<Order[]> {
   const q = query(
     collection(db, COL),
-    where("businessProfileId", "==", profileId),
+    where("ownerUserId", "==", ownerUserId),
     orderBy("createdAt", "desc"),
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ orderId: d.id, ...d.data() }) as Order);
+  return snap.docs
+    .map((d) => ({ orderId: d.id, ...d.data() }) as Order)
+    .filter(
+      (o) =>
+        o.businessPageId === pageId || (o as any).businessPageId === pageId,
+    );
 }
 
 export async function getOwnerOrders(ownerUserId: string): Promise<Order[]> {

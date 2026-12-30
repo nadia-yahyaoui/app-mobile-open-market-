@@ -1,0 +1,129 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Fonctions utilitaires ----------
+
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // L'admin est reconnu de deux façons :
+    // 1. Son UID Firebase correspond à l'ID du document users/{uid} (cas standard)
+    // 2. Son UID Firebase correspond au champ `uid` du document users/admin_1
+    function isAdmin() {
+      return isAuth() && (
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      ) || (
+        exists(/databases/$(database)/documents/users/admin_1) &&
+        get(/databases/$(database)/documents/users/admin_1).data.uid == request.auth.uid &&
+        get(/databases/$(database)/documents/users/admin_1).data.role == 'admin'
+      );
+    }
+
+    // ---------- 1. Users ----------
+
+    match /users/{userId} {
+      allow read: if isAuth() && (request.auth.uid == userId || isAdmin());
+      allow create: if isAuth() && request.auth.uid == userId;
+      allow update: if isAuth() && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // ---------- 2. BusinessPages ----------
+
+    match /businessPages/{id} {
+      allow read: if true;
+      allow create: if isAuth() && request.resource.data.ownerUserId == request.auth.uid;
+      allow update, delete: if isAuth() && (
+        resource.data.ownerUserId == request.auth.uid || isAdmin()
+      );
+
+      match /offers/{offerId} {
+        allow read: if true;
+        allow write: if isAuth() && (
+          get(/databases/$(database)/documents/businessPages/$(id)).data.ownerUserId == request.auth.uid
+          || isAdmin()
+        );
+      }
+    }
+
+    // ---------- 3. CollectionGroup des offres ----------
+
+    match /{path=**}/offers/{offerId} {
+      allow read: if true;
+      allow write: if isAuth() && (
+        get(/databases/$(database)/documents/businessPages/$(request.resource.data.businessPageId)).data.ownerUserId == request.auth.uid
+        || isAdmin()
+      );
+    }
+
+    // ---------- 4. Orders ----------
+
+    match /orders/{orderId} {
+      allow read: if isAuth() && (
+        request.auth.uid == resource.data.ownerUserId
+        || request.auth.uid == resource.data.clientId
+        || isAdmin()
+      );
+      allow create: if isAuth() && request.resource.data.clientId == request.auth.uid;
+      allow update: if isAuth() && (
+        request.auth.uid == resource.data.ownerUserId
+        || request.auth.uid == resource.data.clientId
+        || isAdmin()
+      );
+
+      match /statusHistory/{entryId} {
+        allow read, write: if isAuth();
+      }
+    }
+
+    // ---------- 5. Invoices ----------
+
+    match /invoices/{id} {
+      allow read: if isAuth() && (
+        resource.data.clientId == request.auth.uid
+        || resource.data.ownerUserId == request.auth.uid
+        || isAdmin()
+      );
+      allow write: if isAuth() && (
+        request.resource.data.ownerUserId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // ---------- 6. Favorites ----------
+
+    match /favorites/{id} {
+      allow read: if isAuth() && resource.data.clientId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.clientId == request.auth.uid;
+      allow update, delete: if isAuth() && resource.data.clientId == request.auth.uid;
+    }
+
+    // ---------- 7. Reviews ----------
+
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if isAuth() && request.resource.data.clientId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- 8. Admin Logs ----------
+
+    match /adminLogs/{id} {
+      allow read: if isAdmin();
+      allow create: if isAuth(); // n'importe quel user connecté peut créer un log (l'admin en pratique)
+      allow update, delete: if false;
+    }
+
+    // ---------- 9. Claims (réclamations) ----------
+
+    match /claims/{claimId} {
+      allow read: if isAuth() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

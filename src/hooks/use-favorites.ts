@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { getClientFavorites } from "../services/favorites.service";
-import { Favorite } from "../types/favorite";
+
+import {
+  addFavorite as addFavoriteService,
+  getFavoritesByClient,
+  removeFavorite as removeFavoriteService,
+} from "../services/favorites.service";
+
+import { Favorite, FavoriteType } from "../types/favorite";
 
 export function useFavorites(clientId?: string) {
   const [favorites, setFavorites] = useState<Favorite[]>([]);
@@ -12,9 +18,14 @@ export function useFavorites(clientId?: string) {
       setLoading(false);
       return;
     }
+
     setLoading(true);
+
     try {
-      setFavorites(await getClientFavorites(clientId));
+      const data = await getFavoritesByClient(clientId);
+      setFavorites(data);
+    } catch (error) {
+      console.error("Erreur chargement favoris :", error);
     } finally {
       setLoading(false);
     }
@@ -23,5 +34,49 @@ export function useFavorites(clientId?: string) {
   useEffect(() => {
     refresh();
   }, [refresh]);
-  return { favorites, loading, refresh };
+
+  const addFavorite = useCallback(
+    async (type: FavoriteType, businessPageId: string, offerId?: string) => {
+      if (!clientId) {
+        throw new Error("Vous devez être connecté.");
+      }
+
+      await addFavoriteService(clientId, type, businessPageId, offerId);
+
+      await refresh();
+    },
+    [clientId, refresh],
+  );
+
+  const removeFavorite = useCallback(
+    async (type: FavoriteType, businessPageId: string, offerId?: string) => {
+      if (!clientId) return;
+
+      await removeFavoriteService(clientId, type, businessPageId, offerId);
+
+      await refresh();
+    },
+    [clientId, refresh],
+  );
+
+  const isFavorite = useCallback(
+    (type: FavoriteType, businessPageId: string, offerId?: string) => {
+      return favorites.some(
+        (favorite) =>
+          favorite.type === type &&
+          favorite.businessPageId === businessPageId &&
+          (type === "business_page" || favorite.offerId === offerId),
+      );
+    },
+    [favorites],
+  );
+
+  return {
+    favorites,
+    loading,
+    refresh,
+    addFavorite,
+    removeFavorite,
+    isFavorite,
+  };
 }

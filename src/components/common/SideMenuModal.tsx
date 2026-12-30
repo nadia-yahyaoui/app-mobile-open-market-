@@ -1,21 +1,26 @@
 import { useRouter } from "expo-router";
 import {
-    Heart,
-    Home,
-    LogOut,
-    Settings,
-    ShoppingBag,
-    Store,
-    X,
+  Heart,
+  Home,
+  LogOut,
+  Settings,
+  ShoppingBag,
+  Store,
+  User,
+  X,
 } from "lucide-react-native";
+import { useEffect, useRef } from "react";
 import {
-    Image,
-    Modal,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Animated,
+  Dimensions,
+  Image,
+  Modal,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
+import { ROLES } from "../../constants/roles";
 import { COLORS, FONTS } from "../../constants/theme";
 import { useAuth } from "../../hooks/use-auth";
 import { logoutUser } from "../../services/auth.service";
@@ -25,30 +30,70 @@ interface Props {
   onClose: () => void;
 }
 
+const MENU_WIDTH = Dimensions.get("window").width * 0.8;
+
 export function SideMenuModal({ visible, onClose }: Props) {
   const router = useRouter();
   const { user } = useAuth();
+  const translateX = useRef(new Animated.Value(-MENU_WIDTH)).current;
+
+  useEffect(() => {
+    Animated.timing(translateX, {
+      toValue: visible ? 0 : -MENU_WIDTH,
+      duration: visible ? 300 : 250,
+      useNativeDriver: true,
+    }).start();
+  }, [visible]);
+
+  const closeWithAnimation = (callback?: () => void) => {
+    Animated.timing(translateX, {
+      toValue: -MENU_WIDTH,
+      duration: 250,
+      useNativeDriver: true,
+    }).start(() => {
+      onClose();
+      callback?.();
+    });
+  };
 
   const navigate = (path: string) => {
-    onClose();
-    setTimeout(() => router.push(path as any), 300);
+    closeWithAnimation(() => {
+      setTimeout(() => router.navigate(path as any), 100);
+    });
   };
 
   const handleLogout = async () => {
-    onClose();
-    setTimeout(async () => {
+    closeWithAnimation(async () => {
       await logoutUser();
       router.replace("/(auth)/login");
-    }, 300);
+    });
   };
 
+  const isClient = user?.role === ROLES.CLIENT;
+  const isEntrepreneur = user?.role === ROLES.ENTREPRENEUR;
+  const isAdmin = user?.role === ROLES.ADMIN;
+
   return (
-    <Modal visible={visible} animationType="slide" transparent>
+    <Modal
+      visible={visible}
+      animationType="none"
+      transparent
+      onRequestClose={() => closeWithAnimation()}
+    >
       <View style={styles.overlay}>
-        <View style={styles.menuContainer}>
-          {/* Header Profil */}
+        <TouchableOpacity
+          style={StyleSheet.absoluteFill}
+          activeOpacity={1}
+          onPress={() => closeWithAnimation()}
+        />
+        <Animated.View
+          style={[styles.menuContainer, { transform: [{ translateX }] }]}
+        >
           <View style={styles.header}>
-            <TouchableOpacity style={styles.closeBtn} onPress={onClose}>
+            <TouchableOpacity
+              style={styles.closeBtn}
+              onPress={() => closeWithAnimation()}
+            >
               <X size={24} color={COLORS.text} />
             </TouchableOpacity>
             <View style={styles.avatar}>
@@ -67,11 +112,10 @@ export function SideMenuModal({ visible, onClose }: Props) {
             <Text style={styles.email}>{user?.email || "Non connecté"}</Text>
           </View>
 
-          {/* Menu */}
           <View style={styles.links}>
             <TouchableOpacity
               style={styles.linkItem}
-              onPress={() => navigate("/(visitor)/home")}
+              onPress={() => navigate("/home")}
             >
               <Home size={22} color={COLORS.text} />
               <Text style={styles.linkText}>Accueil</Text>
@@ -79,13 +123,13 @@ export function SideMenuModal({ visible, onClose }: Props) {
 
             <TouchableOpacity
               style={styles.linkItem}
-              onPress={() => navigate("/(visitor)/catalog")}
+              onPress={() => navigate("/catalog")}
             >
               <ShoppingBag size={22} color={COLORS.text} />
               <Text style={styles.linkText}>Catalogue</Text>
             </TouchableOpacity>
 
-            {user?.role === "client" && (
+            {isClient && (
               <>
                 <TouchableOpacity
                   style={styles.linkItem}
@@ -94,6 +138,7 @@ export function SideMenuModal({ visible, onClose }: Props) {
                   <Heart size={22} color={COLORS.text} />
                   <Text style={styles.linkText}>Mes Favoris</Text>
                 </TouchableOpacity>
+
                 <TouchableOpacity
                   style={styles.linkItem}
                   onPress={() => navigate("/(client)/orders")}
@@ -101,10 +146,18 @@ export function SideMenuModal({ visible, onClose }: Props) {
                   <ShoppingBag size={22} color={COLORS.text} />
                   <Text style={styles.linkText}>Mes Commandes</Text>
                 </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.linkItem}
+                  onPress={() => navigate("/(client)/account")}
+                >
+                  <User size={22} color={COLORS.text} />
+                  <Text style={styles.linkText}>Mon compte</Text>
+                </TouchableOpacity>
               </>
             )}
 
-            {user?.role === "entrepreneur" && (
+            {isEntrepreneur && (
               <TouchableOpacity
                 style={styles.linkItem}
                 onPress={() => navigate("/(entrepreneur)/dashboard")}
@@ -114,7 +167,7 @@ export function SideMenuModal({ visible, onClose }: Props) {
               </TouchableOpacity>
             )}
 
-            {user?.role === "admin" && (
+            {isAdmin && (
               <TouchableOpacity
                 style={styles.linkItem}
                 onPress={() => navigate("/(admin)/dashboard")}
@@ -137,14 +190,13 @@ export function SideMenuModal({ visible, onClose }: Props) {
             )}
           </View>
 
-          {/* Déconnexion */}
           {user && (
             <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
               <LogOut size={22} color={COLORS.danger} />
               <Text style={styles.logoutText}>Déconnexion</Text>
             </TouchableOpacity>
           )}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -155,9 +207,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
     justifyContent: "flex-start",
+    alignItems: "flex-start",
   },
   menuContainer: {
-    width: "80%",
+    width: MENU_WIDTH,
     height: "100%",
     backgroundColor: COLORS.surface,
     paddingTop: 60,

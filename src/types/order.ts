@@ -26,7 +26,7 @@ export interface OrderItem {
 export interface Order {
   orderId: string;
   clientId: string;
-  businessProfileId: string;
+  businessPageId: string;
   ownerUserId: string;
   items: OrderItem[];
   totalAmount: number;

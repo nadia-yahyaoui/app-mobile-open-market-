@@ -8,7 +8,6 @@ import {
   ShoppingBag,
   TrendingUp,
 } from "lucide-react-native";
-import { useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
@@ -18,8 +17,8 @@ import {
   View,
 } from "react-native";
 
-import { EntrepreneurSideMenuModal } from "../../components/common/EntrepreneurSideMenuModal";
 import { COLORS, FONTS } from "../../constants/theme";
+import { useEntrepreneurMenu } from "../../context/entrepreneur-menu-context";
 import { useAuth } from "../../hooks/use-auth";
 import { useBusinessPages } from "../../hooks/use-business-pages";
 import { useOwnerOrders } from "../../hooks/use-orders";
@@ -27,13 +26,11 @@ import { useOwnerOrders } from "../../hooks/use-orders";
 export default function EntrepreneurDashboard() {
   const router = useRouter();
   const { user } = useAuth();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { openMenu } = useEntrepreneurMenu();
 
-  // Récupération des données
   const { pages, loading: loadingPages } = useBusinessPages();
   const { orders, loading: loadingOrders } = useOwnerOrders(user?.uid);
 
-  // Calculs
   const totalRevenue = orders
     .filter((o) => o.status === "completed")
     .reduce((sum, o) => sum + o.totalAmount, 0);
@@ -53,7 +50,6 @@ export default function EntrepreneurDashboard() {
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header Dégradé */}
         <LinearGradient
           colors={[COLORS.primary, "#818CF8"]}
           start={{ x: 0, y: 0 }}
@@ -61,10 +57,7 @@ export default function EntrepreneurDashboard() {
           style={styles.headerGradient}
         >
           <View style={styles.headerTop}>
-            <TouchableOpacity
-              onPress={() => setIsMenuOpen(true)}
-              style={styles.menuBtn}
-            >
+            <TouchableOpacity onPress={openMenu} style={styles.menuBtn}>
               <Menu size={26} color={COLORS.surface} />
             </TouchableOpacity>
             <View>
@@ -77,7 +70,6 @@ export default function EntrepreneurDashboard() {
             </View>
           </View>
 
-          {/* Cartes de stats */}
           <View style={styles.statsRow}>
             <View style={styles.statCard}>
               <View
@@ -112,7 +104,6 @@ export default function EntrepreneurDashboard() {
         </LinearGradient>
 
         <View style={styles.content}>
-          {/* Action rapide */}
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => router.push("/(entrepreneur)/business-pages/create")}
@@ -127,7 +118,6 @@ export default function EntrepreneurDashboard() {
             <ArrowRight size={20} color={COLORS.primary} />
           </TouchableOpacity>
 
-          {/* Commandes en attente */}
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Commandes à traiter</Text>
             <TouchableOpacity
@@ -171,7 +161,6 @@ export default function EntrepreneurDashboard() {
             ))
           )}
 
-          {/* Mes Business Pages (Aperçu) */}
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Mes Business Pages</Text>
             <TouchableOpacity
@@ -228,11 +217,6 @@ export default function EntrepreneurDashboard() {
           </ScrollView>
         </View>
       </ScrollView>
-
-      <EntrepreneurSideMenuModal
-        visible={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-      />
     </View>
   );
 }

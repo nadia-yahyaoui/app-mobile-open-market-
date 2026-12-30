@@ -1,6 +1,5 @@
-// src/types/business-page.ts
 export type BusinessPageType = "service_provider" | "product_seller";
-export type BusinessPageStatus = "active" | "blocked";
+export type BusinessPageStatus = "active" | "blocked" | "deleted";
 
 export interface BusinessPage {
   businessPageId: string;
@@ -28,4 +27,5 @@ export interface BusinessPage {
   invoiceSequence: number;
   createdAt: Date;
   updatedAt: Date;
+  deletedAt?: Date | null;
 }

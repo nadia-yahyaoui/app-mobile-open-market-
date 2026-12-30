@@ -6,49 +6,61 @@ import { Offer } from "../../types/offer";
 
 interface Props {
   offer: Offer;
+  isFav?: boolean;
+  onToggleFav?: () => void;
 }
 
-export function OfferCard({ offer }: Props) {
+export function OfferCard({ offer, isFav = false, onToggleFav }: Props) {
   const router = useRouter();
+
+  const openDetail = () => {
+    router.push({
+      pathname: "/offer/[offerId]",
+      params: { offerId: offer.offerId },
+    });
+  };
+
+  const handleFavorite = (e: any) => {
+    e?.stopPropagation?.();
+    onToggleFav?.();
+  };
 
   return (
     <TouchableOpacity
       style={styles.card}
-      onPress={() =>
-        router.push(`/(visitor)/business-profile/${offer.businessProfileId}`)
-      }
-      activeOpacity={0.9}
+      activeOpacity={0.85}
+      onPress={openDetail}
     >
-      <View style={styles.imageContainer}>
-        {offer.images && offer.images.length > 0 ? (
+      <View style={styles.imageWrapper}>
+        {offer.images?.[0] ? (
           <Image source={{ uri: offer.images[0] }} style={styles.image} />
         ) : (
-          <View style={styles.placeholderImage}>
-            <Text style={{ fontSize: 32 }}>🛍️</Text>
+          <View style={styles.placeholder}>
+            <Text style={{ fontSize: 32 }}>
+              {offer.offerType === "service" ? "🛠️" : "🛍️"}
+            </Text>
           </View>
         )}
 
-        {/* Bouton Favori (visuel) */}
-        <View style={styles.favoriteBtn}>
-          <Heart size={16} color={COLORS.textMuted} />
-        </View>
-
-        {/* Badge de type */}
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>
-            {offer.offerType === "product" ? "Produit" : "Service"}
-          </Text>
-        </View>
+        <TouchableOpacity
+          style={styles.favBtn}
+          onPress={handleFavorite}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <Heart
+            size={18}
+            color={isFav ? "#EF4444" : COLORS.textMuted}
+            fill={isFav ? "#EF4444" : "transparent"}
+          />
+        </TouchableOpacity>
       </View>
 
       <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={1}>
+        <Text style={styles.name} numberOfLines={1}>
           {offer.name}
         </Text>
-
-        <View style={styles.footer}>
-          <Text style={styles.price}>{offer.price.toFixed(2)} €</Text>
-        </View>
+        <Text style={styles.category}>{offer.category}</Text>
+        <Text style={styles.price}>{offer.price.toFixed(2)} TND</Text>
       </View>
     </TouchableOpacity>
   );
@@ -58,76 +70,40 @@ const styles = StyleSheet.create({
   card: {
     width: "48%",
     backgroundColor: COLORS.surface,
-    borderRadius: 20,
-    marginBottom: 16,
-    shadowColor: "#000",
-    shadowOpacity: 0.08, // Ombre un peu plus prononcée
-    shadowRadius: 15,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 4,
+    borderRadius: 16,
     overflow: "hidden",
-  },
-  imageContainer: {
-    width: "100%",
-    height: 150,
-    backgroundColor: "#F1F5F9",
-    position: "relative",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "cover",
-  },
-  placeholderImage: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  favoriteBtn: {
-    position: "absolute",
-    top: 10,
-    right: 10,
-    backgroundColor: COLORS.surface,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    justifyContent: "center",
-    alignItems: "center",
+    elevation: 3,
     shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
   },
-  badge: {
+  imageWrapper: { width: "100%", height: 130, backgroundColor: "#F1F5F9" },
+  image: { width: "100%", height: "100%", resizeMode: "cover" },
+  placeholder: { flex: 1, justifyContent: "center", alignItems: "center" },
+  favBtn: {
     position: "absolute",
-    bottom: 10,
-    left: 10,
-    backgroundColor: "rgba(255, 255, 255, 0.95)",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 10,
-  },
-  badgeText: {
-    fontSize: 10,
-    fontFamily: FONTS.bold,
-    color: COLORS.text,
-  },
-  content: {
-    padding: 14,
-  },
-  title: {
-    fontSize: 15,
-    fontFamily: FONTS.semiBold,
-    color: COLORS.text,
-    marginBottom: 8,
-  },
-  footer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+    top: 8,
+    right: 8,
+    backgroundColor: "#fff",
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    justifyContent: "center",
     alignItems: "center",
+    elevation: 2,
+  },
+  content: { padding: 12 },
+  name: { fontSize: 14, fontFamily: FONTS.semiBold, color: COLORS.text },
+  category: {
+    fontSize: 11,
+    fontFamily: FONTS.regular,
+    color: COLORS.textMuted,
+    marginTop: 2,
   },
   price: {
-    fontSize: 18,
+    fontSize: 16,
     fontFamily: FONTS.bold,
-    color: COLORS.secondary, // Couleur Orange pour le prix !
+    color: COLORS.primary,
+    marginTop: 6,
   },
 });

@@ -1,80 +1,58 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    Alert,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View
 } from "react-native";
-import { COLORS } from "../../constants/theme";
-import { useOrder } from "../../hooks/use-orders";
-import { db } from "../../services/firebase";
-import { createInvoice } from "../../services/invoices.service";
-import { BusinessProfile } from "../../types/business-page";
-import { generateAndShareInvoice } from "../../utils/invoice-pdf";
 
-export default function InvoiceScreen() {
-  const { orderId } = useLocalSearchParams<{ orderId: string }>();
-  const router = useRouter();
-  const { order, loading: loadingOrder } = useOrder(orderId);
-  const [profile, setProfile] = useState<BusinessProfile | null>(null);
-  const [loading, setLoading] = useState(false);
+import { EntrepreneurHeader } from "../../components/common/EntrepreneurHeader";
+import { COLORS, FONTS } from "../../constants/theme";
+import { useAuth } from "../../hooks/use-auth";
+import { useBusinessPages } from "../../hooks/use-business-pages";
+import {
+  getProfileInvoices
+} from "../../services/invoices.service";
+import { Invoice } from "../../types/invoice";
 
-  // Charger le profil pro lié à la commande
-  useEffect(() => {
-    if (order?.businessProfileId) {
-      const fetchProfile = async () => {
-        const snap = await getDoc(
-          doc(db, "businessProfiles", order.businessProfileId),
-        );
-        if (snap.exists()) {
-          setProfile({
-            businessProfileId: snap.id,
-            ...snap.data(),
-          } as BusinessProfile);
-        }
-      };
-      fetchProfile();
+export default function EntrepreneurInvoicesScreen() {
+  const { user } = useAuth();
+  const { pages, loading: loadingPages } = useBusinessPages();
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadAll = useCallback(async () => {
+    if (!pages.length) {
+      setInvoices([]);
+      setLoading(false);
+      return;
     }
-  }, [order]);
-
-  const handleGenerate = async () => {
-    if (!order || !profile) return;
     setLoading(true);
-
     try {
-      // 1. Créer les métadonnées dans Firestore (pour l'historique)
-      const invoice = await createInvoice(profile.businessProfileId, {
-        orderId: order.orderId,
-        clientId: order.clientId,
-        businessProfileId: profile.businessProfileId,
-        ownerUserId: profile.ownerUserId,
-        amount: order.totalAmount,
-        currency: "EUR",
-        sentToClient: false,
+      const results = await Promise.all(
+        pages.map((p) => getProfileInvoices(p.businessPageId)),
+      );
+      const all = results.flat();
+      all.sort((a, b) => {
+        const da = (a.issuedAt as any)?.toDate?.() ?? a.issuedAt;
+        const db = (b.issuedAt as any)?.toDate?.() ?? b.issuedAt;
+        return new Date(db).getTime() - new Date(da).getTime();
       });
-
-      // 2. Lier la facture à la commande
-      await updateDoc(doc(db, "orders", order.orderId), {
-        invoiceId: invoice.invoiceId,
-      });
-
-      // 3. Générer le PDF et lancer le partage
-      await generateAndShareInvoice(order, profile, invoice.invoiceNumber);
-
-      Alert.alert("Succès", "La facture a été générée et partagée.");
-      router.back();
-    } catch (error: any) {
-      Alert.alert("Erreur", error.message);
+      setInvoices(all);
     } finally {
       setLoading(false);
     }
-  };
+  }, [pages]);
 
-  if (loadingOrder || !order) {
+  useFocusEffect(
+    useCallback(() => {
+      if (!loadingPages) loadAll();
+    }, [loadingPages, loadAll]),
+  );
+
+  if (loading || loadingPages) {
     return (
       <ActivityIndicator
         size="large"
@@ -86,105 +64,90 @@ export default function InvoiceScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.title}>Facturation</Text>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Résumé de la commande</Text>
-
-        <View style={styles.row}>
-          <Text style={styles.label}>N° de commande</Text>
-          <Text style={styles.value}>#{order.orderId.slice(0, 8)}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Montant</Text>
-          <Text style={styles.totalAmount}>
-            {order.totalAmount.toFixed(2)} €
-          </Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Statut de paiement</Text>
-          <Text style={styles.value}>{order.paymentStatus.toUpperCase()}</Text>
-        </View>
-      </View>
-
-      <View style={styles.infoBox}>
-        <Text style={styles.infoText}>
-          En cliquant sur le bouton ci-dessous, une facture PDF sera générée
-          localement. Vous pourrez l'envoyer directement à votre client via
-          WhatsApp, Email, etc.
-        </Text>
-      </View>
-
-      <TouchableOpacity
-        style={[styles.generateBtn, loading && { opacity: 0.7 }]}
-        onPress={handleGenerate}
-        disabled={loading}
-      >
-        <Text style={styles.generateText}>
-          {loading
-            ? "Génération en cours..."
-            : "📄 Générer & Partager la facture"}
-        </Text>
-      </TouchableOpacity>
+      <EntrepreneurHeader title="Factures" />
+      <FlatList
+        data={invoices}
+        keyExtractor={(i) => i.invoiceId}
+        contentContainerStyle={{ padding: 24, paddingBottom: 100 }}
+        ListEmptyComponent={
+          <View style={styles.emptyState}>
+            <Text style={{ fontSize: 40, marginBottom: 12 }}>🧾</Text>
+            <Text style={styles.emptyTitle}>Aucune facture</Text>
+            <Text style={styles.emptyText}>
+              Les factures générées depuis les commandes apparaîtront ici.
+            </Text>
+          </View>
+        }
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <View style={styles.row}>
+              <Text style={styles.number}>{item.invoiceNumber}</Text>
+              <Text style={styles.amount}>
+                {item.amount.toFixed(2)} {item.currency}
+              </Text>
+            </View>
+            <Text style={styles.meta}>
+              Commande #{item.orderId.slice(0, 6).toUpperCase()}
+            </Text>
+            <Text style={styles.meta}>
+              Émise le{" "}
+              {new Date(
+                (item.issuedAt as any)?.toDate?.() ?? item.issuedAt,
+              ).toLocaleDateString("fr-FR")}
+            </Text>
+            <Text
+              style={[
+                styles.status,
+                { color: item.sentToClient ? COLORS.accent : COLORS.secondary },
+              ]}
+            >
+              {item.sentToClient ? "✓ Envoyée au client" : "Non envoyée"}
+            </Text>
+          </View>
+        )}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-    padding: 24,
-    paddingTop: 60,
-  },
-  header: { flexDirection: "row", alignItems: "center", marginBottom: 24 },
-  backBtn: { marginRight: 16, padding: 8 },
-  backIcon: { fontSize: 24, color: COLORS.text },
-  title: { fontSize: 24, fontWeight: "800", color: COLORS.text },
-
+  container: { flex: 1, backgroundColor: COLORS.background },
   card: {
     backgroundColor: COLORS.surface,
-    padding: 20,
-    borderRadius: 20,
-    marginBottom: 24,
-    shadowColor: "#000",
-    shadowOpacity: 0.05,
-    shadowRadius: 15,
-    elevation: 3,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: COLORS.text,
-    marginBottom: 16,
+    padding: 16,
+    borderRadius: 16,
+    marginBottom: 12,
   },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 12,
-  },
-  label: { fontSize: 14, color: COLORS.textMuted },
-  value: { fontSize: 15, fontWeight: "600", color: COLORS.text },
-  totalAmount: { fontSize: 18, fontWeight: "800", color: COLORS.primary },
-
-  infoBox: {
-    backgroundColor: "#EEF2FF",
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 24,
-  },
-  infoText: { color: "#3730A3", fontSize: 13, lineHeight: 20 },
-
-  generateBtn: {
-    backgroundColor: COLORS.secondary,
-    padding: 16,
-    borderRadius: 12,
     alignItems: "center",
+    marginBottom: 8,
   },
-  generateText: { color: COLORS.surface, fontSize: 16, fontWeight: "700" },
+  number: { fontSize: 14, fontFamily: FONTS.bold, color: COLORS.text },
+  amount: { fontSize: 15, fontFamily: FONTS.bold, color: COLORS.primary },
+  meta: {
+    fontSize: 12,
+    fontFamily: FONTS.regular,
+    color: COLORS.textMuted,
+    marginBottom: 4,
+  },
+  status: {
+    fontSize: 12,
+    fontFamily: FONTS.bold,
+    marginTop: 6,
+  },
+  emptyState: { alignItems: "center", marginTop: 60, paddingHorizontal: 20 },
+  emptyTitle: {
+    fontSize: 18,
+    fontFamily: FONTS.bold,
+    color: COLORS.text,
+    marginBottom: 8,
+  },
+  emptyText: {
+    fontSize: 14,
+    fontFamily: FONTS.regular,
+    color: COLORS.textMuted,
+    textAlign: "center",
+  },
 });

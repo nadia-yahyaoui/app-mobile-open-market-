@@ -11,8 +11,8 @@ export interface Offer {
   currency: string;
   stock?: number; // produit
   duration?: number; // service (minutes)
-  images: string[];
-  isAvailable: boolean;
+  images?: string[];
+  isAvailable?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

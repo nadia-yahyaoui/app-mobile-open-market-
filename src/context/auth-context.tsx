@@ -1,6 +1,12 @@
 import { User as FirebaseUser, onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { auth, db } from "../services/firebase";
 import { User } from "../types/user";
 
@@ -37,11 +43,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return unsub;
   }, []);
 
-  return (
-    <AuthContext.Provider value={{ firebaseUser, user, loading }}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({ firebaseUser, user, loading }),
+    [firebaseUser, user, loading],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export const useAuthContext = () => useContext(AuthContext);

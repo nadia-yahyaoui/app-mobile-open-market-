@@ -1,57 +1,91 @@
 import { useRouter } from "expo-router";
+import { LayoutDashboard, LogOut, Store, User, X } from "lucide-react-native";
+import { useEffect, useRef } from "react";
 import {
-    Home,
-    LayoutDashboard,
-    LogOut,
-    Package,
-    ShoppingBag,
-    Store,
-    User,
-    X,
-} from "lucide-react-native";
-import {
-    Image,
-    Modal,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Animated,
+  Dimensions,
+  Image,
+  Modal,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
+
 import { COLORS, FONTS } from "../../constants/theme";
+import { useEntrepreneurMenu } from "../../context/entrepreneur-menu-context";
 import { useAuth } from "../../hooks/use-auth";
 import { logoutUser } from "../../services/auth.service";
 
-interface Props {
-  visible: boolean;
-  onClose: () => void;
-}
+// Largeur : 80% de l'écran, plafonnée à 360px (évite le 100% sur desktop)
+const MENU_WIDTH = Math.min(Dimensions.get("window").width * 0.8, 360);
 
-export function EntrepreneurSideMenuModal({ visible, onClose }: Props) {
+export function EntrepreneurSideMenuModal() {
+  const { isOpen, closeMenu } = useEntrepreneurMenu();
   const router = useRouter();
   const { user } = useAuth();
+  const translateX = useRef(new Animated.Value(-MENU_WIDTH)).current;
+
+  useEffect(() => {
+    Animated.timing(translateX, {
+      toValue: isOpen ? 0 : -MENU_WIDTH,
+      duration: isOpen ? 300 : 250,
+      useNativeDriver: true,
+    }).start();
+  }, [isOpen]);
+
+  const closeWithAnimation = (callback?: () => void) => {
+    Animated.timing(translateX, {
+      toValue: -MENU_WIDTH,
+      duration: 250,
+      useNativeDriver: true,
+    }).start(() => {
+      closeMenu();
+      callback?.();
+    });
+  };
 
   const navigate = (path: string) => {
-    onClose();
-    setTimeout(() => router.push(path as any), 300);
+    closeWithAnimation(() => {
+      setTimeout(() => router.push(path as any), 100);
+    });
   };
 
   const handleLogout = async () => {
-    onClose();
-    setTimeout(async () => {
+    closeWithAnimation(async () => {
       await logoutUser();
       router.replace("/(auth)/login");
-    }, 300);
+    });
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent>
+    <Modal
+      visible={isOpen}
+      animationType="none"
+      transparent
+      onRequestClose={() => closeWithAnimation()}
+    >
       <View style={styles.overlay}>
-        <View style={styles.menuContainer}>
+        {/* Backdrop : clic pour fermer */}
+        <TouchableOpacity
+          style={StyleSheet.absoluteFill}
+          activeOpacity={1}
+          onPress={() => closeWithAnimation()}
+        />
+
+        {/* Drawer : largeur contrôlée, aligné à gauche */}
+        <Animated.View
+          style={[styles.menuContainer, { transform: [{ translateX }] }]}
+        >
           <ScrollView showsVerticalScrollIndicator={false}>
             {/* Header Profil */}
             <View style={styles.header}>
-              <TouchableOpacity style={styles.closeBtn} onPress={onClose}>
+              <TouchableOpacity
+                style={styles.closeBtn}
+                onPress={() => closeWithAnimation()}
+              >
                 <X size={24} color={COLORS.text} />
               </TouchableOpacity>
               <View style={styles.avatar}>
@@ -72,7 +106,7 @@ export function EntrepreneurSideMenuModal({ visible, onClose }: Props) {
               <Text style={styles.role}>Espace Entrepreneur</Text>
             </View>
 
-            {/* Section Entrepreneur */}
+            {/* Section Gestion */}
             <Text style={styles.sectionLabel}>Gestion</Text>
             <View style={styles.links}>
               <TouchableOpacity
@@ -102,41 +136,13 @@ export function EntrepreneurSideMenuModal({ visible, onClose }: Props) {
               </TouchableOpacity>
             </View>
 
-            {/* Section Client (Accès rapide) */}
-            <Text style={styles.sectionLabel}>Mode Client</Text>
-            <View style={styles.links}>
-              <TouchableOpacity
-                style={styles.linkItem}
-                onPress={() => navigate("/(visitor)/home")}
-              >
-                <Home size={22} color={COLORS.text} />
-                <Text style={styles.linkText}>Accueil Client</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.linkItem}
-                onPress={() => navigate("/(visitor)/catalog")}
-              >
-                <ShoppingBag size={22} color={COLORS.text} />
-                <Text style={styles.linkText}>Catalogue</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.linkItem}
-                onPress={() => navigate("/(client)/orders")}
-              >
-                <Package size={22} color={COLORS.text} />
-                <Text style={styles.linkText}>Mes Commandes (Client)</Text>
-              </TouchableOpacity>
-            </View>
-
             {/* Déconnexion */}
             <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
               <LogOut size={22} color={COLORS.danger} />
               <Text style={styles.logoutText}>Déconnexion</Text>
             </TouchableOpacity>
           </ScrollView>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -145,15 +151,27 @@ export function EntrepreneurSideMenuModal({ visible, onClose }: Props) {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
+    flexDirection: "row", // ⚠️ clé du fix web : le drawer n'est plus étiré
     backgroundColor: "rgba(0,0,0,0.5)",
     justifyContent: "flex-start",
+    alignItems: "stretch",
+    ...(Platform.OS === "web" ? ({ position: "fixed", inset: 0 } as any) : {}),
   },
   menuContainer: {
-    width: "80%",
+    width: MENU_WIDTH,
+    maxWidth: 360, // sécurité web
     height: "100%",
     backgroundColor: COLORS.surface,
     paddingTop: 60,
     paddingHorizontal: 24,
+    flexGrow: 0, // ⚠️ empêche l'étirement à 100%
+    flexShrink: 0,
+    borderTopRightRadius: 24,
+    borderBottomRightRadius: 24,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 12,
   },
   closeBtn: { alignSelf: "flex-end", marginBottom: 20 },
   header: { alignItems: "flex-start", marginBottom: 30 },

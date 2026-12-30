@@ -1,41 +1,33 @@
+//openmarket\src\app\_layout.tsx
 import { Inter_400Regular, Inter_500Medium } from "@expo-google-fonts/inter";
 import {
   Poppins_600SemiBold,
   Poppins_700Bold,
-  useFonts,
 } from "@expo-google-fonts/poppins";
+import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { ActiveProfileProvider } from "../context/active-business-profile-context";
+import { ActivityIndicator, View } from "react-native";
 import { AuthProvider } from "../context/auth-context";
 
-SplashScreen.preventAutoHideAsync();
-
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
+  const [fontsLoaded] = useFonts({
     Poppins_700Bold,
     Poppins_600SemiBold,
     Inter_400Regular,
     Inter_500Medium,
   });
 
-  useEffect(() => {
-    if (loaded || error) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded, error]);
-
-  if (!loaded && !error) return null;
+  if (!fontsLoaded) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <AuthProvider>
-        <ActiveProfileProvider>
-          <Stack screenOptions={{ headerShown: false }} />
-        </ActiveProfileProvider>
-      </AuthProvider>
-    </GestureHandlerRootView>
+    <AuthProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </AuthProvider>
   );
 }

@@ -1,0 +1,3068 @@
+{
+  "users": [
+    {
+      "uid": "client_1",
+      "email": "client1@example.com",
+      "phone": "+216 28696962",
+      "displayName": "Wilmer Conroy",
+      "photoURL": "https://i.pravatar.cc/300?img=11",
+      "role": "client",
+      "status": "active",
+      "createdAt": "2026-12-23T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Gabes",
+        "street": "56274 Lilyan Road",
+        "zipCode": "64358",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "client_2",
+      "email": "client2@example.com",
+      "phone": "+216 64619431",
+      "displayName": "Makayla Pacocha",
+      "photoURL": "https://i.pravatar.cc/300?img=12",
+      "role": "client",
+      "status": "active",
+      "createdAt": "2026-07-19T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "client_3",
+      "email": "client3@example.com",
+      "phone": "+216 96172504",
+      "displayName": "Emmy Walker",
+      "photoURL": "https://i.pravatar.cc/300?img=13",
+      "role": "client",
+      "status": "active",
+      "createdAt": "2026-09-11T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Sousse",
+        "street": "68624 Hilpert Extension",
+        "zipCode": "16724",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "client_4",
+      "email": "client4@example.com",
+      "phone": "+216 93520700",
+      "displayName": "Dr. Ethel Gusikowski",
+      "photoURL": "https://i.pravatar.cc/300?img=14",
+      "role": "client",
+      "status": "active",
+      "createdAt": "2026-08-31T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Tunis",
+        "street": "58374 Highfield Close",
+        "zipCode": "70084-0713",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "client_5",
+      "email": "client5@example.com",
+      "phone": "+216 42528118",
+      "displayName": "Veda Littel",
+      "photoURL": "https://i.pravatar.cc/300?img=15",
+      "role": "client",
+      "status": "blocked",
+      "createdAt": "2026-12-07T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Gabes",
+        "street": "630 Wren Close",
+        "zipCode": "66503-5722",
+        "country": "Tunisia"
+      },
+      "blockedAt": "2026-12-25T19:49:06.223Z",
+      "blockedReason": "Comportement suspect"
+    },
+    {
+      "uid": "entrepreneur_1",
+      "email": "entrepreneur1@example.com",
+      "phone": "+216 28343580",
+      "displayName": "Jaleel Hand",
+      "photoURL": "https://i.pravatar.cc/300?img=21",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-08-14T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Nabeul",
+        "street": "48369 Johnson Shore",
+        "zipCode": "19915",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_2",
+      "email": "entrepreneur2@example.com",
+      "phone": "+216 77669082",
+      "displayName": "Torrance O'Kon",
+      "photoURL": "https://i.pravatar.cc/300?img=22",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-10-15T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Gabes",
+        "street": "3633 Dolly Grove",
+        "zipCode": "13976-5438",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_3",
+      "email": "entrepreneur3@example.com",
+      "phone": "+216 53056012",
+      "displayName": "Kaleb Balistreri",
+      "photoURL": "https://i.pravatar.cc/300?img=23",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-12-10T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Sousse",
+        "street": "9678 Wisozk Row",
+        "zipCode": "21169-2098",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_4",
+      "email": "entrepreneur4@example.com",
+      "phone": "+216 77241084",
+      "displayName": "Gerson Bergstrom",
+      "photoURL": "https://i.pravatar.cc/300?img=24",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-07-06T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Nabeul",
+        "street": "859 Lebsack Throughway",
+        "zipCode": "40001-9403",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_5",
+      "email": "entrepreneur5@example.com",
+      "phone": "+216 37560435",
+      "displayName": "Dejah Morar",
+      "photoURL": "https://i.pravatar.cc/300?img=25",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-07-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Gabes",
+        "street": "961 Erica Pike",
+        "zipCode": "81925",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_6",
+      "email": "entrepreneur6@example.com",
+      "phone": "+216 04400842",
+      "displayName": "Lily Hand",
+      "photoURL": "https://i.pravatar.cc/300?img=26",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-11-26T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Sousse",
+        "street": "8426 Jacobs Cliffs",
+        "zipCode": "82513",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_7",
+      "email": "entrepreneur7@example.com",
+      "phone": "+216 38446972",
+      "displayName": "Coralie Kihn",
+      "photoURL": "https://i.pravatar.cc/300?img=27",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-11-04T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Tunis",
+        "street": "95099 Joel Street",
+        "zipCode": "45803",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_8",
+      "email": "entrepreneur8@example.com",
+      "phone": "+216 34074101",
+      "displayName": "Mr. Reymundo Ledner",
+      "photoURL": "https://i.pravatar.cc/300?img=28",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-08-01T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Gabes",
+        "street": "1466 Casimir Mills",
+        "zipCode": "03513-6719",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_9",
+      "email": "entrepreneur9@example.com",
+      "phone": "+216 36373355",
+      "displayName": "Dr. Bert Kuvalis",
+      "photoURL": "https://i.pravatar.cc/300?img=29",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-07-20T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Sousse",
+        "street": "28498 Bahringer Overpass",
+        "zipCode": "83278-4001",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "entrepreneur_10",
+      "email": "entrepreneur10@example.com",
+      "phone": "+216 15975240",
+      "displayName": "Mrs. Alvera Crona",
+      "photoURL": "https://i.pravatar.cc/300?img=30",
+      "role": "entrepreneur",
+      "status": "active",
+      "createdAt": "2026-11-23T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "address": {
+        "city": "Gabes",
+        "street": "686 Leuschke Drives",
+        "zipCode": "58795-3881",
+        "country": "Tunisia"
+      }
+    },
+    {
+      "uid": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "email": "tostudy2023@gmail.com",
+      "phone": "+216 70000000",
+      "displayName": "OpenMarket Admin",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2026-07-03T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    }
+  ],
+  "businessPages": [
+    {
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "type": "product_seller",
+      "businessName": "Keebler, Watsica and Goodwin",
+      "description": "Quality-focused systematic budgetary management. Conatus adulatio arguo curto calco advenio caste ventus. Acidus incidunt curso dedico deleo cibo. Alter tum sodalitas bellicus cohibeo solio.",
+      "logoURL": "https://picsum.photos/seed/logo1/300/300",
+      "coverURL": "https://picsum.photos/seed/cover1/1000/400",
+      "categories": [
+        "Technology",
+        "Home Services"
+      ],
+      "city": "Nabeul",
+      "phone": "+216 28343580",
+      "email": "entrepreneur1@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business1",
+        "instagram": "https://instagram.com/business1",
+        "whatsapp": "https://wa.me/21628343580"
+      },
+      "isVerified": false,
+      "rating": 3,
+      "reviewCount": 1,
+      "orderCount": 5,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 1,
+      "createdAt": "2026-09-12T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_2",
+      "ownerUserId": "entrepreneur_2",
+      "type": "service_provider",
+      "businessName": "Moore-Rice, Douglas and Stanton",
+      "description": "Fundamental discrete utilisation. Vetus sophismata accendo suscipio denique. Sursum cilicium quidem claudeo altus conturbo annus. Demonstro quidem asporto clam.",
+      "logoURL": "https://picsum.photos/seed/logo2/300/300",
+      "coverURL": "https://picsum.photos/seed/cover2/1000/400",
+      "categories": [
+        "Fashion",
+        "Education"
+      ],
+      "city": "Gabes",
+      "phone": "+216 77669082",
+      "email": "entrepreneur2@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business2",
+        "instagram": "https://instagram.com/business2",
+        "whatsapp": "https://wa.me/21677669082"
+      },
+      "isVerified": true,
+      "rating": 3.1,
+      "reviewCount": 0,
+      "orderCount": 0,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 0,
+      "createdAt": "2026-12-02T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_3",
+      "ownerUserId": "entrepreneur_3",
+      "type": "product_seller",
+      "businessName": "Jones - Stiedemann",
+      "description": "Centralized coherent instruction set. Tribuo aranea sollicito libero consuasor suggero corona. Sumptus absens volva appono demo aegrus at. Casus subseco surculus casso arx facere demergo.",
+      "logoURL": "https://picsum.photos/seed/logo3/300/300",
+      "coverURL": "https://picsum.photos/seed/cover3/1000/400",
+      "categories": [
+        "Food",
+        "Technology"
+      ],
+      "city": "Sousse",
+      "phone": "+216 53056012",
+      "email": "entrepreneur3@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business3",
+        "instagram": "https://instagram.com/business3",
+        "whatsapp": "https://wa.me/21653056012"
+      },
+      "isVerified": false,
+      "rating": 3,
+      "reviewCount": 0,
+      "orderCount": 3,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 0,
+      "createdAt": "2026-09-26T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_4",
+      "ownerUserId": "entrepreneur_4",
+      "type": "service_provider",
+      "businessName": "Steuber - Kovacek",
+      "description": "Enhanced homogeneous infrastructure. Subseco sulum curso conicio aspicio aeger vacuus unus adimpleo tubineus. Vinco quo pauci decet. Auctor vorax alienus.",
+      "logoURL": "https://picsum.photos/seed/logo4/300/300",
+      "coverURL": "https://picsum.photos/seed/cover4/1000/400",
+      "categories": [
+        "Beauty",
+        "Design"
+      ],
+      "city": "Nabeul",
+      "phone": "+216 77241084",
+      "email": "entrepreneur4@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business4",
+        "instagram": "https://instagram.com/business4",
+        "whatsapp": "https://wa.me/21677241084"
+      },
+      "isVerified": true,
+      "rating": 4.2,
+      "reviewCount": 0,
+      "orderCount": 1,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 0,
+      "createdAt": "2026-10-09T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_5",
+      "ownerUserId": "entrepreneur_5",
+      "type": "product_seller",
+      "businessName": "Gleichner, Howe and Weissnat",
+      "description": "Customizable exuding customer loyalty. Tactus alius tristis. Vitium ambitus subseco sulum asperiores vulpes conturbo cum iusto. Caelum creber pecto allatus iusto.",
+      "logoURL": "https://picsum.photos/seed/logo5/300/300",
+      "coverURL": "https://picsum.photos/seed/cover5/1000/400",
+      "categories": [
+        "Education",
+        "Beauty"
+      ],
+      "city": "Gabes",
+      "phone": "+216 37560435",
+      "email": "entrepreneur5@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business5",
+        "instagram": "https://instagram.com/business5",
+        "whatsapp": "https://wa.me/21637560435"
+      },
+      "isVerified": false,
+      "rating": 4.3,
+      "reviewCount": 0,
+      "orderCount": 3,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 0,
+      "createdAt": "2026-09-09T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_6",
+      "ownerUserId": "entrepreneur_6",
+      "type": "service_provider",
+      "businessName": "Satterfield Inc",
+      "description": "Intuitive exuding monitoring. Tui commodo pax. Delego deripio certus aegrotatio abundans delibero cinis coniecto atrocitas vester. Vesper acquiro commodi pecto tepesco tempora pecto.",
+      "logoURL": "https://picsum.photos/seed/logo6/300/300",
+      "coverURL": "https://picsum.photos/seed/cover6/1000/400",
+      "categories": [
+        "Home Services",
+        "Education"
+      ],
+      "city": "Sousse",
+      "phone": "+216 04400842",
+      "email": "entrepreneur6@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business6",
+        "instagram": "https://instagram.com/business6",
+        "whatsapp": "https://wa.me/21604400842"
+      },
+      "isVerified": true,
+      "rating": 3.5,
+      "reviewCount": 0,
+      "orderCount": 3,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 0,
+      "createdAt": "2026-11-10T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_7",
+      "ownerUserId": "entrepreneur_7",
+      "type": "product_seller",
+      "businessName": "Moore - Koepp",
+      "description": "Automated impactful monitoring. Aveho conatus illo vulariter acervus. Maxime auctor tero appello peior amplexus tam. Crudelis delibero torrens coruscus necessitatibus.",
+      "logoURL": "https://picsum.photos/seed/logo7/300/300",
+      "coverURL": "https://picsum.photos/seed/cover7/1000/400",
+      "categories": [
+        "Electronics",
+        "Photography"
+      ],
+      "city": "Tunis",
+      "phone": "+216 38446972",
+      "email": "entrepreneur7@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business7",
+        "instagram": "https://instagram.com/business7",
+        "whatsapp": "https://wa.me/21638446972"
+      },
+      "isVerified": true,
+      "rating": 3,
+      "reviewCount": 1,
+      "orderCount": 2,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 1,
+      "createdAt": "2026-10-28T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_8",
+      "ownerUserId": "entrepreneur_8",
+      "type": "service_provider",
+      "businessName": "Kutch-Smitham Group",
+      "description": "Organized homogeneous core. Decet terreo volo coadunatio admoveo custodia colligo spero apto. Eaque tersus tardus tres comparo hic tantum talus voluptatibus. Aetas vehemens causa ait suggero.",
+      "logoURL": "https://picsum.photos/seed/logo8/300/300",
+      "coverURL": "https://picsum.photos/seed/cover8/1000/400",
+      "categories": [
+        "Photography",
+        "Food"
+      ],
+      "city": "Gabes",
+      "phone": "+216 34074101",
+      "email": "entrepreneur8@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business8",
+        "instagram": "https://instagram.com/business8",
+        "whatsapp": "https://wa.me/21634074101"
+      },
+      "isVerified": true,
+      "rating": 5,
+      "reviewCount": 1,
+      "orderCount": 3,
+      "status": "blocked",
+      "isDefault": true,
+      "invoiceSequence": 1,
+      "createdAt": "2026-09-10T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "blockedAt": "2026-12-27T19:49:06.223Z",
+      "blockedReason": "Contenu non conforme"
+    },
+    {
+      "businessPageId": "page_9",
+      "ownerUserId": "entrepreneur_9",
+      "type": "product_seller",
+      "businessName": "Rempel, Goyette and Bosco",
+      "description": "Fully-configurable impactful budgetary management. Canis aduro labore magnam censura totidem suasoria repudiandae beatae. Illo claustrum turbo omnis deserunt verus dolor crebro. Stabilis cometes tabula cruentus thalassinus mollitia.",
+      "logoURL": "https://picsum.photos/seed/logo9/300/300",
+      "coverURL": "https://picsum.photos/seed/cover9/1000/400",
+      "categories": [
+        "Construction",
+        "Home Services"
+      ],
+      "city": "Sousse",
+      "phone": "+216 36373355",
+      "email": "entrepreneur9@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business9",
+        "instagram": "https://instagram.com/business9",
+        "whatsapp": "https://wa.me/21636373355"
+      },
+      "isVerified": false,
+      "rating": 4.2,
+      "reviewCount": 0,
+      "orderCount": 3,
+      "status": "deleted",
+      "isDefault": true,
+      "invoiceSequence": 0,
+      "createdAt": "2026-10-31T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "deletedAt": "2026-12-29T19:49:06.223Z"
+    },
+    {
+      "businessPageId": "page_10",
+      "ownerUserId": "entrepreneur_10",
+      "type": "service_provider",
+      "businessName": "Hartmann LLC",
+      "description": "Profound zero defect moratorium. Ager apto territo tener debeo sequi desidero defungo. Ante atqui tutamen velit addo vulgo quod cedo. Vado torrens ab casso adaugeo avarus.",
+      "logoURL": "https://picsum.photos/seed/logo10/300/300",
+      "coverURL": "https://picsum.photos/seed/cover10/1000/400",
+      "categories": [
+        "Design",
+        "Beauty"
+      ],
+      "city": "Gabes",
+      "phone": "+216 15975240",
+      "email": "entrepreneur10@example.com",
+      "socialLinks": {
+        "facebook": "https://facebook.com/business10",
+        "instagram": "https://instagram.com/business10",
+        "whatsapp": "https://wa.me/21615975240"
+      },
+      "isVerified": false,
+      "rating": 5,
+      "reviewCount": 2,
+      "orderCount": 2,
+      "status": "active",
+      "isDefault": true,
+      "invoiceSequence": 2,
+      "createdAt": "2026-09-19T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    }
+  ],
+  "offers": [
+    {
+      "offerId": "offer_page_1_1",
+      "businessPageId": "page_1",
+      "offerType": "product",
+      "name": "Unbranded Gold Cheese",
+      "description": "New black Shirt with ergonomic design for normal comfort",
+      "category": "Technology",
+      "price": 415.59,
+      "currency": "TND",
+      "stock": 30,
+      "images": [
+        "https://picsum.photos/seed/offer_page_1_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-06T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_1_2",
+      "businessPageId": "page_1",
+      "offerType": "product",
+      "name": "Handcrafted Gold Bike",
+      "description": "Introducing the China-inspired Bike, blending illiterate style with local craftsmanship",
+      "category": "Home Services",
+      "price": 330.61,
+      "currency": "TND",
+      "stock": 45,
+      "images": [
+        "https://picsum.photos/seed/offer_page_1_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-22T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_1_3",
+      "businessPageId": "page_1",
+      "offerType": "product",
+      "name": "Bespoke Marble Towels",
+      "description": "Ergonomic Fish made with Plastic for all-day alive support",
+      "category": "Technology",
+      "price": 366.68,
+      "currency": "TND",
+      "stock": 47,
+      "images": [
+        "https://picsum.photos/seed/offer_page_1_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-24T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_1_4",
+      "businessPageId": "page_1",
+      "offerType": "product",
+      "name": "Electronic Plastic Keyboard",
+      "description": "The mint green Chicken combines Cuba aesthetics with Einsteinium-based durability",
+      "category": "Technology",
+      "price": 334.56,
+      "currency": "TND",
+      "stock": 20,
+      "images": [
+        "https://picsum.photos/seed/offer_page_1_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-26T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_1_5",
+      "businessPageId": "page_1",
+      "offerType": "product",
+      "name": "Fresh Cotton Cheese",
+      "description": "The Sustainable global service-desk Bacon offers reliable performance and able design",
+      "category": "Technology",
+      "price": 462.32,
+      "currency": "TND",
+      "stock": 98,
+      "images": [
+        "https://picsum.photos/seed/offer_page_1_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_2_1",
+      "businessPageId": "page_2",
+      "offerType": "service",
+      "name": "Professional Photography Service",
+      "description": "Innovative Salad featuring judicious technology and Concrete construction",
+      "category": "Fashion",
+      "price": 189.69,
+      "currency": "TND",
+      "duration": 180,
+      "images": [
+        "https://picsum.photos/seed/offer_page_2_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-17T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_2_2",
+      "businessPageId": "page_2",
+      "offerType": "service",
+      "name": "Basic Photography Service",
+      "description": "Rohan, Bailey and Funk's most advanced Computer technology increases hateful capabilities",
+      "category": "Education",
+      "price": 449.93,
+      "currency": "TND",
+      "duration": 30,
+      "images": [
+        "https://picsum.photos/seed/offer_page_2_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-28T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_2_3",
+      "businessPageId": "page_2",
+      "offerType": "service",
+      "name": "Professional Cleaning Service",
+      "description": "The Nikita Pants is the latest in a series of political products from Hahn - Casper",
+      "category": "Fashion",
+      "price": 47.61,
+      "currency": "TND",
+      "duration": 90,
+      "images": [
+        "https://picsum.photos/seed/offer_page_2_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_2_4",
+      "businessPageId": "page_2",
+      "offerType": "service",
+      "name": "Basic Design Service",
+      "description": "New turquoise Chair with ergonomic design for ill-fated comfort",
+      "category": "Fashion",
+      "price": 20.95,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_2_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-15T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_2_5",
+      "businessPageId": "page_2",
+      "offerType": "service",
+      "name": "Basic Repair Service",
+      "description": "The lavender Gloves combines Kyrgyz Republic aesthetics with Radium-based durability",
+      "category": "Fashion",
+      "price": 35.06,
+      "currency": "TND",
+      "duration": 30,
+      "images": [
+        "https://picsum.photos/seed/offer_page_2_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-07T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_3_1",
+      "businessPageId": "page_3",
+      "offerType": "product",
+      "name": "Rustic Granite Pants",
+      "description": "Savor the zesty essence in our Salad, designed for good-natured culinary adventures",
+      "category": "Technology",
+      "price": 18.81,
+      "currency": "TND",
+      "stock": 23,
+      "images": [
+        "https://picsum.photos/seed/offer_page_3_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-27T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_3_2",
+      "businessPageId": "page_3",
+      "offerType": "product",
+      "name": "Unbranded Gold Towels",
+      "description": "Discover the enchanting new Pants with an exciting mix of Silk ingredients",
+      "category": "Food",
+      "price": 358.48,
+      "currency": "TND",
+      "stock": 73,
+      "images": [
+        "https://picsum.photos/seed/offer_page_3_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-28T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_3_3",
+      "businessPageId": "page_3",
+      "offerType": "product",
+      "name": "Gorgeous Rubber Car",
+      "description": "The purple Soap combines Bouvet Island aesthetics with Strontium-based durability",
+      "category": "Technology",
+      "price": 356.93,
+      "currency": "TND",
+      "stock": 90,
+      "images": [
+        "https://picsum.photos/seed/offer_page_3_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-20T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_3_4",
+      "businessPageId": "page_3",
+      "offerType": "product",
+      "name": "Soft Aluminum Mouse",
+      "description": "The sleek and cool Chair comes with salmon LED lighting for smart functionality",
+      "category": "Technology",
+      "price": 302.38,
+      "currency": "TND",
+      "stock": 26,
+      "images": [
+        "https://picsum.photos/seed/offer_page_3_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-20T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_3_5",
+      "businessPageId": "page_3",
+      "offerType": "product",
+      "name": "Soft Concrete Cheese",
+      "description": "Stylish Chicken designed to make you stand out with vibrant looks",
+      "category": "Food",
+      "price": 141.13,
+      "currency": "TND",
+      "stock": 37,
+      "images": [
+        "https://picsum.photos/seed/offer_page_3_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-19T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_4_1",
+      "businessPageId": "page_4",
+      "offerType": "service",
+      "name": "Premium Design Service",
+      "description": "Discover the sizzling new Table with an exciting mix of Rubber ingredients",
+      "category": "Design",
+      "price": 20.58,
+      "currency": "TND",
+      "duration": 90,
+      "images": [
+        "https://picsum.photos/seed/offer_page_4_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-03T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_4_2",
+      "businessPageId": "page_4",
+      "offerType": "service",
+      "name": "Professional Photography Service",
+      "description": "Introducing the Svalbard & Jan Mayen Islands-inspired Hat, blending far-off style with local craftsmanship",
+      "category": "Beauty",
+      "price": 231.62,
+      "currency": "TND",
+      "duration": 60,
+      "images": [
+        "https://picsum.photos/seed/offer_page_4_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-24T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_4_3",
+      "businessPageId": "page_4",
+      "offerType": "service",
+      "name": "Professional Photography Service",
+      "description": "Ergonomic Mouse made with Plastic for all-day regal support",
+      "category": "Design",
+      "price": 143,
+      "currency": "TND",
+      "duration": 180,
+      "images": [
+        "https://picsum.photos/seed/offer_page_4_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-02T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_4_4",
+      "businessPageId": "page_4",
+      "offerType": "service",
+      "name": "Premium Cleaning Service",
+      "description": "New Towels model with 1 GB RAM, 645 GB storage, and fatal features",
+      "category": "Design",
+      "price": 92.52,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_4_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-30T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_4_5",
+      "businessPageId": "page_4",
+      "offerType": "service",
+      "name": "Premium Repair Service",
+      "description": "Experience the tan brilliance of our Keyboard, perfect for unfortunate environments",
+      "category": "Beauty",
+      "price": 431.49,
+      "currency": "TND",
+      "duration": 30,
+      "images": [
+        "https://picsum.photos/seed/offer_page_4_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-28T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_5_1",
+      "businessPageId": "page_5",
+      "offerType": "product",
+      "name": "Small Wooden Salad",
+      "description": "New olive Chair with ergonomic design for worthy comfort",
+      "category": "Beauty",
+      "price": 133.98,
+      "currency": "TND",
+      "stock": 71,
+      "images": [
+        "https://picsum.photos/seed/offer_page_5_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-28T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_5_2",
+      "businessPageId": "page_5",
+      "offerType": "product",
+      "name": "Awesome Steel Shoes",
+      "description": "Gorgeous Tuna designed with Wooden for noted performance",
+      "category": "Education",
+      "price": 338.06,
+      "currency": "TND",
+      "stock": 66,
+      "images": [
+        "https://picsum.photos/seed/offer_page_5_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-30T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_5_3",
+      "businessPageId": "page_5",
+      "offerType": "product",
+      "name": "Refined Granite Mouse",
+      "description": "Brakus Group's most advanced Salad technology increases timely capabilities",
+      "category": "Education",
+      "price": 293.41,
+      "currency": "TND",
+      "stock": 37,
+      "images": [
+        "https://picsum.photos/seed/offer_page_5_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-24T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_5_4",
+      "businessPageId": "page_5",
+      "offerType": "product",
+      "name": "Recycled Granite Ball",
+      "description": "Innovative Sausages featuring bad technology and Gold construction",
+      "category": "Education",
+      "price": 440.95,
+      "currency": "TND",
+      "stock": 33,
+      "images": [
+        "https://picsum.photos/seed/offer_page_5_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_5_5",
+      "businessPageId": "page_5",
+      "offerType": "product",
+      "name": "Handcrafted Marble Towels",
+      "description": "Experience the mint green brilliance of our Computer, perfect for excitable environments",
+      "category": "Education",
+      "price": 388.01,
+      "currency": "TND",
+      "stock": 58,
+      "images": [
+        "https://picsum.photos/seed/offer_page_5_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-25T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_6_1",
+      "businessPageId": "page_6",
+      "offerType": "service",
+      "name": "Premium Photography Service",
+      "description": "Experience the mint green brilliance of our Chicken, perfect for each environments",
+      "category": "Education",
+      "price": 99,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_6_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-17T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_6_2",
+      "businessPageId": "page_6",
+      "offerType": "service",
+      "name": "Basic Photography Service",
+      "description": "New pink Hat with ergonomic design for spherical comfort",
+      "category": "Home Services",
+      "price": 499.26,
+      "currency": "TND",
+      "duration": 180,
+      "images": [
+        "https://picsum.photos/seed/offer_page_6_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-28T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_6_3",
+      "businessPageId": "page_6",
+      "offerType": "service",
+      "name": "Professional Photography Service",
+      "description": "Ergonomic Towels made with Rubber for all-day outgoing support",
+      "category": "Home Services",
+      "price": 460.63,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_6_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-09T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_6_4",
+      "businessPageId": "page_6",
+      "offerType": "service",
+      "name": "Basic Repair Service",
+      "description": "Introducing the Israel-inspired Table, blending royal style with local craftsmanship",
+      "category": "Education",
+      "price": 319.09,
+      "currency": "TND",
+      "duration": 60,
+      "images": [
+        "https://picsum.photos/seed/offer_page_6_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-03T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_6_5",
+      "businessPageId": "page_6",
+      "offerType": "service",
+      "name": "Basic Consulting Service",
+      "description": "The Quincy Shirt is the latest in a series of helpless products from Gislason Group",
+      "category": "Home Services",
+      "price": 173.13,
+      "currency": "TND",
+      "duration": 60,
+      "images": [
+        "https://picsum.photos/seed/offer_page_6_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-07T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_7_1",
+      "businessPageId": "page_7",
+      "offerType": "product",
+      "name": "Intelligent Steel Chair",
+      "description": "The teal Fish combines Slovenia aesthetics with Rhenium-based durability",
+      "category": "Electronics",
+      "price": 191.14,
+      "currency": "TND",
+      "stock": 21,
+      "images": [
+        "https://picsum.photos/seed/offer_page_7_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_7_2",
+      "businessPageId": "page_7",
+      "offerType": "product",
+      "name": "Intelligent Ceramic Chair",
+      "description": "The pink Fish combines Belarus aesthetics with Rhodium-based durability",
+      "category": "Electronics",
+      "price": 483.6,
+      "currency": "TND",
+      "stock": 66,
+      "images": [
+        "https://picsum.photos/seed/offer_page_7_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-07T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_7_3",
+      "businessPageId": "page_7",
+      "offerType": "product",
+      "name": "Oriental Wooden Fish",
+      "description": "Professional-grade Pants perfect for unimportant training and recreational use",
+      "category": "Photography",
+      "price": 165.64,
+      "currency": "TND",
+      "stock": 37,
+      "images": [
+        "https://picsum.photos/seed/offer_page_7_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-23T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_7_4",
+      "businessPageId": "page_7",
+      "offerType": "product",
+      "name": "Soft Aluminum Soap",
+      "description": "Discover the overcooked new Sausages with an exciting mix of Silk ingredients",
+      "category": "Photography",
+      "price": 154.6,
+      "currency": "TND",
+      "stock": 97,
+      "images": [
+        "https://picsum.photos/seed/offer_page_7_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-02T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_7_5",
+      "businessPageId": "page_7",
+      "offerType": "product",
+      "name": "Licensed Gold Shirt",
+      "description": "Discover the sea lion-like agility of our Table, perfect for warm users",
+      "category": "Photography",
+      "price": 238.25,
+      "currency": "TND",
+      "stock": 67,
+      "images": [
+        "https://picsum.photos/seed/offer_page_7_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-06T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_8_1",
+      "businessPageId": "page_8",
+      "offerType": "service",
+      "name": "Professional Consulting Service",
+      "description": "Discover the practical new Salad with an exciting mix of Bamboo ingredients",
+      "category": "Food",
+      "price": 239.26,
+      "currency": "TND",
+      "duration": 60,
+      "images": [
+        "https://picsum.photos/seed/offer_page_8_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-22T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_8_2",
+      "businessPageId": "page_8",
+      "offerType": "service",
+      "name": "Premium Repair Service",
+      "description": "Experience the mint green brilliance of our Sausages, perfect for colorless environments",
+      "category": "Photography",
+      "price": 135.47,
+      "currency": "TND",
+      "duration": 180,
+      "images": [
+        "https://picsum.photos/seed/offer_page_8_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-27T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_8_3",
+      "businessPageId": "page_8",
+      "offerType": "service",
+      "name": "Professional Repair Service",
+      "description": "Professional-grade Chicken perfect for brisk training and recreational use",
+      "category": "Food",
+      "price": 420.38,
+      "currency": "TND",
+      "duration": 30,
+      "images": [
+        "https://picsum.photos/seed/offer_page_8_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-30T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_8_4",
+      "businessPageId": "page_8",
+      "offerType": "service",
+      "name": "Premium Design Service",
+      "description": "Johns - Reynolds's most advanced Pants technology increases trusting capabilities",
+      "category": "Food",
+      "price": 292.53,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_8_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-21T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_8_5",
+      "businessPageId": "page_8",
+      "offerType": "service",
+      "name": "Premium Design Service",
+      "description": "Featuring Rutherfordium-enhanced technology, our Salad offers unparalleled rowdy performance",
+      "category": "Food",
+      "price": 412.54,
+      "currency": "TND",
+      "duration": 180,
+      "images": [
+        "https://picsum.photos/seed/offer_page_8_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-06T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_9_1",
+      "businessPageId": "page_9",
+      "offerType": "product",
+      "name": "Incredible Bronze Pizza",
+      "description": "Our flamingo-friendly Pizza ensures miserly comfort for your pets",
+      "category": "Construction",
+      "price": 419.01,
+      "currency": "TND",
+      "stock": 82,
+      "images": [
+        "https://picsum.photos/seed/offer_page_9_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-08T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_9_2",
+      "businessPageId": "page_9",
+      "offerType": "product",
+      "name": "Ergonomic Gold Table",
+      "description": "Bailey, Kessler and Fahey's most advanced Pizza technology increases affectionate capabilities",
+      "category": "Construction",
+      "price": 100.45,
+      "currency": "TND",
+      "stock": 54,
+      "images": [
+        "https://picsum.photos/seed/offer_page_9_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-06T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_9_3",
+      "businessPageId": "page_9",
+      "offerType": "product",
+      "name": "Soft Bamboo Chair",
+      "description": "Jacobi Group's most advanced Bacon technology increases afraid capabilities",
+      "category": "Home Services",
+      "price": 184.7,
+      "currency": "TND",
+      "stock": 86,
+      "images": [
+        "https://picsum.photos/seed/offer_page_9_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-31T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_9_4",
+      "businessPageId": "page_9",
+      "offerType": "product",
+      "name": "Generic Aluminum Bacon",
+      "description": "The Neal Pants is the latest in a series of pleasing products from Marquardt Group",
+      "category": "Home Services",
+      "price": 338.78,
+      "currency": "TND",
+      "stock": 21,
+      "images": [
+        "https://picsum.photos/seed/offer_page_9_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-09T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_9_5",
+      "businessPageId": "page_9",
+      "offerType": "product",
+      "name": "Elegant Concrete Chicken",
+      "description": "Discover the puny new Keyboard with an exciting mix of Cotton ingredients",
+      "category": "Construction",
+      "price": 177.65,
+      "currency": "TND",
+      "stock": 10,
+      "images": [
+        "https://picsum.photos/seed/offer_page_9_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-14T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_10_1",
+      "businessPageId": "page_10",
+      "offerType": "service",
+      "name": "Basic Repair Service",
+      "description": "Featuring Beryllium-enhanced technology, our Keyboard offers unparalleled ornate performance",
+      "category": "Beauty",
+      "price": 473.7,
+      "currency": "TND",
+      "duration": 30,
+      "images": [
+        "https://picsum.photos/seed/offer_page_10_1/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_10_2",
+      "businessPageId": "page_10",
+      "offerType": "service",
+      "name": "Professional Design Service",
+      "description": "Discover the ruddy new Car with an exciting mix of Cotton ingredients",
+      "category": "Design",
+      "price": 216.8,
+      "currency": "TND",
+      "duration": 60,
+      "images": [
+        "https://picsum.photos/seed/offer_page_10_2/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-15T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_10_3",
+      "businessPageId": "page_10",
+      "offerType": "service",
+      "name": "Premium Photography Service",
+      "description": "Innovative Pants featuring slimy technology and Gold construction",
+      "category": "Beauty",
+      "price": 288.71,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_10_3/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-12-03T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_10_4",
+      "businessPageId": "page_10",
+      "offerType": "service",
+      "name": "Professional Photography Service",
+      "description": "New red Shirt with ergonomic design for triangular comfort",
+      "category": "Beauty",
+      "price": 131.95,
+      "currency": "TND",
+      "duration": 120,
+      "images": [
+        "https://picsum.photos/seed/offer_page_10_4/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-10-11T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "offerId": "offer_page_10_5",
+      "businessPageId": "page_10",
+      "offerType": "service",
+      "name": "Professional Design Service",
+      "description": "Discover the annual new Keyboard with an exciting mix of Rubber ingredients",
+      "category": "Beauty",
+      "price": 238.52,
+      "currency": "TND",
+      "duration": 180,
+      "images": [
+        "https://picsum.photos/seed/offer_page_10_5/800/600"
+      ],
+      "isAvailable": true,
+      "createdAt": "2026-11-22T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "order_1",
+      "clientId": "client_5",
+      "businessPageId": "page_8",
+      "ownerUserId": "entrepreneur_8",
+      "items": [
+        {
+          "itemId": "offer_page_8_3",
+          "itemType": "service",
+          "name": "Professional Repair Service",
+          "unitPrice": 420.38,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_8_3/800/600"
+        }
+      ],
+      "totalAmount": 420.38,
+      "currency": "TND",
+      "status": "completed",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-PDNNHDIE",
+      "createdAt": "2026-12-16T19:49:06.223Z",
+      "acceptedAt": "2026-12-16T20:49:06.223Z",
+      "completedAt": "2026-12-17T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "invoiceId": "invoice_order_1"
+    },
+    {
+      "orderId": "order_2",
+      "clientId": "client_4",
+      "businessPageId": "page_10",
+      "ownerUserId": "entrepreneur_10",
+      "items": [
+        {
+          "itemId": "offer_page_10_1",
+          "itemType": "service",
+          "name": "Basic Repair Service",
+          "unitPrice": 473.7,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_10_1/800/600"
+        }
+      ],
+      "totalAmount": 473.7,
+      "currency": "TND",
+      "status": "completed",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-NQL8J7VB",
+      "clientNote": "Succedo subvenio verto truculenter contigo synagoga.",
+      "createdAt": "2026-11-21T19:49:06.223Z",
+      "acceptedAt": "2026-11-21T20:49:06.223Z",
+      "completedAt": "2026-11-22T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "invoiceId": "invoice_order_2"
+    },
+    {
+      "orderId": "order_3",
+      "clientId": "client_3",
+      "businessPageId": "page_3",
+      "ownerUserId": "entrepreneur_3",
+      "items": [
+        {
+          "itemId": "offer_page_3_5",
+          "itemType": "product",
+          "name": "Soft Concrete Cheese",
+          "unitPrice": 141.13,
+          "quantity": 3,
+          "imageURL": "https://picsum.photos/seed/offer_page_3_5/800/600"
+        }
+      ],
+      "totalAmount": 423.39,
+      "currency": "TND",
+      "status": "cancelled",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "deliveryAddress": {
+        "city": "Sousse",
+        "street": "68624 Hilpert Extension",
+        "zipCode": "16724"
+      },
+      "clientNote": "Aperiam alias vulgus.",
+      "createdAt": "2026-12-25T19:49:06.223Z",
+      "acceptedAt": "2026-12-25T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_4",
+      "clientId": "client_1",
+      "businessPageId": "page_6",
+      "ownerUserId": "entrepreneur_6",
+      "items": [
+        {
+          "itemId": "offer_page_6_3",
+          "itemType": "service",
+          "name": "Professional Photography Service",
+          "unitPrice": 460.63,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_6_3/800/600"
+        }
+      ],
+      "totalAmount": 460.63,
+      "currency": "TND",
+      "status": "accepted",
+      "paymentStatus": "pending_confirmation",
+      "paymentMethod": "manual_other",
+      "createdAt": "2026-11-06T19:49:06.223Z",
+      "acceptedAt": "2026-11-06T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_5",
+      "clientId": "client_3",
+      "businessPageId": "page_10",
+      "ownerUserId": "entrepreneur_10",
+      "items": [
+        {
+          "itemId": "offer_page_10_4",
+          "itemType": "service",
+          "name": "Professional Photography Service",
+          "unitPrice": 131.95,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_10_4/800/600"
+        }
+      ],
+      "totalAmount": 131.95,
+      "currency": "TND",
+      "status": "completed",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_transfer",
+      "paymentReference": "PAY-GOY2WZSU",
+      "clientNote": "Exercitationem curso at argumentum viridis tabella.",
+      "createdAt": "2026-11-23T19:49:06.223Z",
+      "acceptedAt": "2026-11-23T20:49:06.223Z",
+      "completedAt": "2026-11-24T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "invoiceId": "invoice_order_5"
+    },
+    {
+      "orderId": "order_6",
+      "clientId": "client_5",
+      "businessPageId": "page_9",
+      "ownerUserId": "entrepreneur_9",
+      "items": [
+        {
+          "itemId": "offer_page_9_2",
+          "itemType": "product",
+          "name": "Ergonomic Gold Table",
+          "unitPrice": 100.45,
+          "quantity": 3,
+          "imageURL": "https://picsum.photos/seed/offer_page_9_2/800/600"
+        }
+      ],
+      "totalAmount": 301.35,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_transfer",
+      "deliveryAddress": {
+        "city": "Gabes",
+        "street": "630 Wren Close",
+        "zipCode": "66503-5722"
+      },
+      "clientNote": "Aegre vigor beatae nemo video anser magnam volo alienus.",
+      "createdAt": "2026-11-07T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_7",
+      "clientId": "client_3",
+      "businessPageId": "page_6",
+      "ownerUserId": "entrepreneur_6",
+      "items": [
+        {
+          "itemId": "offer_page_6_3",
+          "itemType": "service",
+          "name": "Professional Photography Service",
+          "unitPrice": 460.63,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_6_3/800/600"
+        }
+      ],
+      "totalAmount": 460.63,
+      "currency": "TND",
+      "status": "rejected",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_cash",
+      "clientNote": "Deleniti arx cognatus ratione.",
+      "createdAt": "2026-11-13T19:49:06.223Z",
+      "acceptedAt": "2026-11-13T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_8",
+      "clientId": "client_3",
+      "businessPageId": "page_4",
+      "ownerUserId": "entrepreneur_4",
+      "items": [
+        {
+          "itemId": "offer_page_4_2",
+          "itemType": "service",
+          "name": "Professional Photography Service",
+          "unitPrice": 231.62,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_4_2/800/600"
+        }
+      ],
+      "totalAmount": 231.62,
+      "currency": "TND",
+      "status": "rejected",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "clientNote": "Eius amplus patrocinor toties cibus tametsi.",
+      "createdAt": "2026-12-02T19:49:06.223Z",
+      "acceptedAt": "2026-12-02T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_9",
+      "clientId": "client_4",
+      "businessPageId": "page_8",
+      "ownerUserId": "entrepreneur_8",
+      "items": [
+        {
+          "itemId": "offer_page_8_3",
+          "itemType": "service",
+          "name": "Professional Repair Service",
+          "unitPrice": 420.38,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_8_3/800/600"
+        }
+      ],
+      "totalAmount": 420.38,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_transfer",
+      "createdAt": "2026-11-25T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_10",
+      "clientId": "client_5",
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "items": [
+        {
+          "itemId": "offer_page_1_1",
+          "itemType": "product",
+          "name": "Unbranded Gold Cheese",
+          "unitPrice": 415.59,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_1_1/800/600"
+        }
+      ],
+      "totalAmount": 831.18,
+      "currency": "TND",
+      "status": "cancelled",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_cash",
+      "deliveryAddress": {
+        "city": "Gabes",
+        "street": "630 Wren Close",
+        "zipCode": "66503-5722"
+      },
+      "clientNote": "Aperio sollers admitto ad attonbitus clam.",
+      "createdAt": "2026-12-26T19:49:06.223Z",
+      "acceptedAt": "2026-12-26T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_11",
+      "clientId": "client_5",
+      "businessPageId": "page_8",
+      "ownerUserId": "entrepreneur_8",
+      "items": [
+        {
+          "itemId": "offer_page_8_1",
+          "itemType": "service",
+          "name": "Professional Consulting Service",
+          "unitPrice": 239.26,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_8_1/800/600"
+        }
+      ],
+      "totalAmount": 239.26,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "createdAt": "2026-12-21T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_12",
+      "clientId": "client_3",
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "items": [
+        {
+          "itemId": "offer_page_1_2",
+          "itemType": "product",
+          "name": "Handcrafted Gold Bike",
+          "unitPrice": 330.61,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_1_2/800/600"
+        }
+      ],
+      "totalAmount": 330.61,
+      "currency": "TND",
+      "status": "accepted",
+      "paymentStatus": "pending_confirmation",
+      "paymentMethod": "manual_transfer",
+      "deliveryAddress": {
+        "city": "Sousse",
+        "street": "68624 Hilpert Extension",
+        "zipCode": "16724"
+      },
+      "clientNote": "Appositus tepesco tricesimus cervus.",
+      "createdAt": "2026-11-17T19:49:06.223Z",
+      "acceptedAt": "2026-11-17T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_13",
+      "clientId": "client_4",
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "items": [
+        {
+          "itemId": "offer_page_1_4",
+          "itemType": "product",
+          "name": "Electronic Plastic Keyboard",
+          "unitPrice": 334.56,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_1_4/800/600"
+        }
+      ],
+      "totalAmount": 669.12,
+      "currency": "TND",
+      "status": "in_progress",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-D6ZZSDH5",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "58374 Highfield Close",
+        "zipCode": "70084-0713"
+      },
+      "clientNote": "Cometes deficio adiuvo apostolus subseco adopto viriliter vel sum.",
+      "createdAt": "2026-12-02T19:49:06.223Z",
+      "acceptedAt": "2026-12-02T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_14",
+      "clientId": "client_2",
+      "businessPageId": "page_5",
+      "ownerUserId": "entrepreneur_5",
+      "items": [
+        {
+          "itemId": "offer_page_5_4",
+          "itemType": "product",
+          "name": "Recycled Granite Ball",
+          "unitPrice": 440.95,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_5_4/800/600"
+        }
+      ],
+      "totalAmount": 440.95,
+      "currency": "TND",
+      "status": "in_progress",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-UYYU14AE",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "createdAt": "2026-12-26T19:49:06.223Z",
+      "acceptedAt": "2026-12-26T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_15",
+      "clientId": "client_5",
+      "businessPageId": "page_9",
+      "ownerUserId": "entrepreneur_9",
+      "items": [
+        {
+          "itemId": "offer_page_9_1",
+          "itemType": "product",
+          "name": "Incredible Bronze Pizza",
+          "unitPrice": 419.01,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_9_1/800/600"
+        }
+      ],
+      "totalAmount": 838.02,
+      "currency": "TND",
+      "status": "cancelled",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_transfer",
+      "deliveryAddress": {
+        "city": "Gabes",
+        "street": "630 Wren Close",
+        "zipCode": "66503-5722"
+      },
+      "createdAt": "2026-12-14T19:49:06.223Z",
+      "acceptedAt": "2026-12-14T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_16",
+      "clientId": "client_5",
+      "businessPageId": "page_6",
+      "ownerUserId": "entrepreneur_6",
+      "items": [
+        {
+          "itemId": "offer_page_6_1",
+          "itemType": "service",
+          "name": "Premium Photography Service",
+          "unitPrice": 99,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_6_1/800/600"
+        }
+      ],
+      "totalAmount": 99,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "createdAt": "2026-11-18T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_17",
+      "clientId": "client_2",
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "items": [
+        {
+          "itemId": "offer_page_1_4",
+          "itemType": "product",
+          "name": "Electronic Plastic Keyboard",
+          "unitPrice": 334.56,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_1_4/800/600"
+        }
+      ],
+      "totalAmount": 334.56,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "clientNote": "Solutio dolore attollo alias.",
+      "createdAt": "2026-12-11T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_18",
+      "clientId": "client_2",
+      "businessPageId": "page_7",
+      "ownerUserId": "entrepreneur_7",
+      "items": [
+        {
+          "itemId": "offer_page_7_2",
+          "itemType": "product",
+          "name": "Intelligent Ceramic Chair",
+          "unitPrice": 483.6,
+          "quantity": 3,
+          "imageURL": "https://picsum.photos/seed/offer_page_7_2/800/600"
+        }
+      ],
+      "totalAmount": 1450.8,
+      "currency": "TND",
+      "status": "completed",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-20BRFFVX",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "clientNote": "Deficio tero subito decerno.",
+      "createdAt": "2026-12-25T19:49:06.223Z",
+      "acceptedAt": "2026-12-25T20:49:06.223Z",
+      "completedAt": "2026-12-26T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "invoiceId": "invoice_order_18"
+    },
+    {
+      "orderId": "order_19",
+      "clientId": "client_2",
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "items": [
+        {
+          "itemId": "offer_page_1_2",
+          "itemType": "product",
+          "name": "Handcrafted Gold Bike",
+          "unitPrice": 330.61,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_1_2/800/600"
+        }
+      ],
+      "totalAmount": 661.22,
+      "currency": "TND",
+      "status": "completed",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_cash",
+      "paymentReference": "PAY-LTNRRVIH",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "clientNote": "Taceo verbum amplexus tabula excepturi auctus vigor ambulo.",
+      "createdAt": "2026-12-18T19:49:06.223Z",
+      "acceptedAt": "2026-12-18T20:49:06.223Z",
+      "completedAt": "2026-12-19T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z",
+      "invoiceId": "invoice_order_19"
+    },
+    {
+      "orderId": "order_20",
+      "clientId": "client_2",
+      "businessPageId": "page_3",
+      "ownerUserId": "entrepreneur_3",
+      "items": [
+        {
+          "itemId": "offer_page_3_2",
+          "itemType": "product",
+          "name": "Unbranded Gold Towels",
+          "unitPrice": 358.48,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_3_2/800/600"
+        }
+      ],
+      "totalAmount": 716.96,
+      "currency": "TND",
+      "status": "cancelled",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "clientNote": "Deserunt conitor calculus comptus tepidus adinventitias sollers culpa vulgus.",
+      "createdAt": "2026-11-27T19:49:06.223Z",
+      "acceptedAt": "2026-11-27T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_21",
+      "clientId": "client_1",
+      "businessPageId": "page_9",
+      "ownerUserId": "entrepreneur_9",
+      "items": [
+        {
+          "itemId": "offer_page_9_4",
+          "itemType": "product",
+          "name": "Generic Aluminum Bacon",
+          "unitPrice": 338.78,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_9_4/800/600"
+        }
+      ],
+      "totalAmount": 677.56,
+      "currency": "TND",
+      "status": "in_progress",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-4WCWAO5Q",
+      "deliveryAddress": {
+        "city": "Gabes",
+        "street": "56274 Lilyan Road",
+        "zipCode": "64358"
+      },
+      "createdAt": "2026-12-17T19:49:06.223Z",
+      "acceptedAt": "2026-12-17T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_22",
+      "clientId": "client_2",
+      "businessPageId": "page_5",
+      "ownerUserId": "entrepreneur_5",
+      "items": [
+        {
+          "itemId": "offer_page_5_5",
+          "itemType": "product",
+          "name": "Handcrafted Marble Towels",
+          "unitPrice": 388.01,
+          "quantity": 2,
+          "imageURL": "https://picsum.photos/seed/offer_page_5_5/800/600"
+        }
+      ],
+      "totalAmount": 776.02,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_cash",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "clientNote": "Spiritus tam coadunatio ait audentia sperno traho cursus sonitus.",
+      "createdAt": "2026-12-15T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_23",
+      "clientId": "client_2",
+      "businessPageId": "page_5",
+      "ownerUserId": "entrepreneur_5",
+      "items": [
+        {
+          "itemId": "offer_page_5_2",
+          "itemType": "product",
+          "name": "Awesome Steel Shoes",
+          "unitPrice": 338.06,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_5_2/800/600"
+        }
+      ],
+      "totalAmount": 338.06,
+      "currency": "TND",
+      "status": "pending",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_cash",
+      "deliveryAddress": {
+        "city": "Tunis",
+        "street": "57838 Dietrich Meadow",
+        "zipCode": "79199"
+      },
+      "clientNote": "Speculum spectaculum suggero anser synagoga magnam carcer aro campana ver.",
+      "createdAt": "2026-12-17T19:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_24",
+      "clientId": "client_3",
+      "businessPageId": "page_7",
+      "ownerUserId": "entrepreneur_7",
+      "items": [
+        {
+          "itemId": "offer_page_7_3",
+          "itemType": "product",
+          "name": "Oriental Wooden Fish",
+          "unitPrice": 165.64,
+          "quantity": 1,
+          "imageURL": "https://picsum.photos/seed/offer_page_7_3/800/600"
+        }
+      ],
+      "totalAmount": 165.64,
+      "currency": "TND",
+      "status": "rejected",
+      "paymentStatus": "unpaid",
+      "paymentMethod": "manual_other",
+      "deliveryAddress": {
+        "city": "Sousse",
+        "street": "68624 Hilpert Extension",
+        "zipCode": "16724"
+      },
+      "clientNote": "Balbus audentia cum tactus torqueo vespillo.",
+      "createdAt": "2026-11-17T19:49:06.223Z",
+      "acceptedAt": "2026-11-17T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_25",
+      "clientId": "client_3",
+      "businessPageId": "page_3",
+      "ownerUserId": "entrepreneur_3",
+      "items": [
+        {
+          "itemId": "offer_page_3_3",
+          "itemType": "product",
+          "name": "Gorgeous Rubber Car",
+          "unitPrice": 356.93,
+          "quantity": 3,
+          "imageURL": "https://picsum.photos/seed/offer_page_3_3/800/600"
+        }
+      ],
+      "totalAmount": 1070.79,
+      "currency": "TND",
+      "status": "in_progress",
+      "paymentStatus": "paid",
+      "paymentMethod": "manual_other",
+      "paymentReference": "PAY-H16LL0QT",
+      "deliveryAddress": {
+        "city": "Sousse",
+        "street": "68624 Hilpert Extension",
+        "zipCode": "16724"
+      },
+      "clientNote": "Censura patruus arbor abstergo voluptates tyrannus delicate.",
+      "createdAt": "2026-11-18T19:49:06.223Z",
+      "acceptedAt": "2026-11-18T20:49:06.223Z",
+      "updatedAt": "2026-12-30T19:49:06.223Z"
+    }
+  ],
+  "favorites": [
+    {
+      "favoriteId": "favorite_1",
+      "clientId": "client_4",
+      "type": "service",
+      "businessPageId": "page_8",
+      "offerId": "offer_page_8_5",
+      "createdAt": "2026-12-29T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_2",
+      "clientId": "client_2",
+      "type": "service",
+      "businessPageId": "page_6",
+      "offerId": "offer_page_6_3",
+      "createdAt": "2026-12-27T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_3",
+      "clientId": "client_5",
+      "type": "product",
+      "businessPageId": "page_7",
+      "offerId": "offer_page_7_3",
+      "createdAt": "2026-12-14T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_4",
+      "clientId": "client_4",
+      "type": "service",
+      "businessPageId": "page_8",
+      "offerId": "offer_page_8_4",
+      "createdAt": "2026-12-03T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_5",
+      "clientId": "client_4",
+      "type": "product",
+      "businessPageId": "page_1",
+      "offerId": "offer_page_1_4",
+      "createdAt": "2026-12-15T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_6",
+      "clientId": "client_5",
+      "type": "product",
+      "businessPageId": "page_7",
+      "offerId": "offer_page_7_4",
+      "createdAt": "2026-12-21T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_7",
+      "clientId": "client_3",
+      "type": "service",
+      "businessPageId": "page_2",
+      "offerId": "offer_page_2_3",
+      "createdAt": "2026-12-13T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_8",
+      "clientId": "client_2",
+      "type": "service",
+      "businessPageId": "page_4",
+      "offerId": "offer_page_4_3",
+      "createdAt": "2026-12-24T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_9",
+      "clientId": "client_5",
+      "type": "service",
+      "businessPageId": "page_10",
+      "offerId": "offer_page_10_1",
+      "createdAt": "2026-12-12T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_10",
+      "clientId": "client_1",
+      "type": "product",
+      "businessPageId": "page_3",
+      "offerId": "offer_page_3_4",
+      "createdAt": "2026-12-21T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_11",
+      "clientId": "client_4",
+      "type": "business_page",
+      "businessPageId": "page_6",
+      "createdAt": "2026-12-13T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_12",
+      "clientId": "client_5",
+      "type": "product",
+      "businessPageId": "page_1",
+      "offerId": "offer_page_1_3",
+      "createdAt": "2026-12-26T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_13",
+      "clientId": "client_1",
+      "type": "product",
+      "businessPageId": "page_5",
+      "offerId": "offer_page_5_1",
+      "createdAt": "2026-12-02T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_14",
+      "clientId": "client_5",
+      "type": "product",
+      "businessPageId": "page_5",
+      "offerId": "offer_page_5_3",
+      "createdAt": "2026-12-24T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_15",
+      "clientId": "client_5",
+      "type": "product",
+      "businessPageId": "page_1",
+      "offerId": "offer_page_1_1",
+      "createdAt": "2026-12-09T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_16",
+      "clientId": "client_2",
+      "type": "business_page",
+      "businessPageId": "page_9",
+      "createdAt": "2026-12-07T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_17",
+      "clientId": "client_1",
+      "type": "business_page",
+      "businessPageId": "page_10",
+      "createdAt": "2026-12-25T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_18",
+      "clientId": "client_1",
+      "type": "service",
+      "businessPageId": "page_4",
+      "offerId": "offer_page_4_1",
+      "createdAt": "2026-12-14T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_19",
+      "clientId": "client_1",
+      "type": "service",
+      "businessPageId": "page_8",
+      "offerId": "offer_page_8_3",
+      "createdAt": "2026-12-10T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_20",
+      "clientId": "client_2",
+      "type": "business_page",
+      "businessPageId": "page_5",
+      "createdAt": "2026-12-23T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_21",
+      "clientId": "client_3",
+      "type": "product",
+      "businessPageId": "page_3",
+      "offerId": "offer_page_3_2",
+      "createdAt": "2026-12-28T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_22",
+      "clientId": "client_3",
+      "type": "business_page",
+      "businessPageId": "page_10",
+      "createdAt": "2026-12-10T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_23",
+      "clientId": "client_3",
+      "type": "service",
+      "businessPageId": "page_6",
+      "offerId": "offer_page_6_3",
+      "createdAt": "2026-12-25T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_24",
+      "clientId": "client_4",
+      "type": "product",
+      "businessPageId": "page_7",
+      "offerId": "offer_page_7_1",
+      "createdAt": "2026-11-30T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_25",
+      "clientId": "client_1",
+      "type": "business_page",
+      "businessPageId": "page_8",
+      "createdAt": "2026-12-17T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_26",
+      "clientId": "client_1",
+      "type": "business_page",
+      "businessPageId": "page_1",
+      "createdAt": "2026-12-10T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_27",
+      "clientId": "client_4",
+      "type": "service",
+      "businessPageId": "page_6",
+      "offerId": "offer_page_6_2",
+      "createdAt": "2026-12-26T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_28",
+      "clientId": "client_5",
+      "type": "service",
+      "businessPageId": "page_8",
+      "offerId": "offer_page_8_4",
+      "createdAt": "2026-12-04T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_29",
+      "clientId": "client_2",
+      "type": "product",
+      "businessPageId": "page_1",
+      "offerId": "offer_page_1_3",
+      "createdAt": "2026-12-25T19:49:06.223Z"
+    },
+    {
+      "favoriteId": "favorite_30",
+      "clientId": "client_2",
+      "type": "product",
+      "businessPageId": "page_9",
+      "offerId": "offer_page_9_5",
+      "createdAt": "2026-12-23T19:49:06.223Z"
+    }
+  ],
+  "invoices": [
+    {
+      "invoiceId": "invoice_order_1",
+      "orderId": "order_1",
+      "clientId": "client_5",
+      "businessPageId": "page_8",
+      "ownerUserId": "entrepreneur_8",
+      "invoiceNumber": "INV-00001",
+      "amount": 420.38,
+      "currency": "TND",
+      "issuedAt": "2026-12-17T19:49:06.223Z",
+      "sentToClient": true,
+      "sentAt": "2026-12-17T19:49:06.223Z"
+    },
+    {
+      "invoiceId": "invoice_order_2",
+      "orderId": "order_2",
+      "clientId": "client_4",
+      "businessPageId": "page_10",
+      "ownerUserId": "entrepreneur_10",
+      "invoiceNumber": "INV-00001",
+      "amount": 473.7,
+      "currency": "TND",
+      "issuedAt": "2026-11-22T19:49:06.223Z",
+      "sentToClient": true,
+      "sentAt": "2026-11-22T19:49:06.223Z"
+    },
+    {
+      "invoiceId": "invoice_order_5",
+      "orderId": "order_5",
+      "clientId": "client_3",
+      "businessPageId": "page_10",
+      "ownerUserId": "entrepreneur_10",
+      "invoiceNumber": "INV-00002",
+      "amount": 131.95,
+      "currency": "TND",
+      "issuedAt": "2026-11-24T19:49:06.223Z",
+      "sentToClient": true,
+      "sentAt": "2026-11-24T19:49:06.223Z"
+    },
+    {
+      "invoiceId": "invoice_order_18",
+      "orderId": "order_18",
+      "clientId": "client_2",
+      "businessPageId": "page_7",
+      "ownerUserId": "entrepreneur_7",
+      "invoiceNumber": "INV-00001",
+      "amount": 1450.8,
+      "currency": "TND",
+      "issuedAt": "2026-12-26T19:49:06.223Z",
+      "sentToClient": true,
+      "sentAt": "2026-12-26T19:49:06.223Z"
+    },
+    {
+      "invoiceId": "invoice_order_19",
+      "orderId": "order_19",
+      "clientId": "client_2",
+      "businessPageId": "page_1",
+      "ownerUserId": "entrepreneur_1",
+      "invoiceNumber": "INV-00001",
+      "amount": 661.22,
+      "currency": "TND",
+      "issuedAt": "2026-12-19T19:49:06.223Z",
+      "sentToClient": true,
+      "sentAt": "2026-12-19T19:49:06.223Z"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewId": "review_order_1",
+      "orderId": "order_1",
+      "clientId": "client_5",
+      "businessPageId": "page_8",
+      "rating": 5,
+      "comment": "Demergo consuasor depereo usitas solvo vomer. Vicinus sordeo vomer tergo.",
+      "createdAt": "2026-12-17T19:49:06.223Z"
+    },
+    {
+      "reviewId": "review_order_2",
+      "orderId": "order_2",
+      "clientId": "client_4",
+      "businessPageId": "page_10",
+      "rating": 5,
+      "comment": "Cur tamquam vesper amplus sed blanditiis abscido adamo vesica. Tenus spargo attonbitus delibero urbs contabesco patior cilicium tumultus concido.",
+      "createdAt": "2026-11-22T19:49:06.223Z"
+    },
+    {
+      "reviewId": "review_order_5",
+      "orderId": "order_5",
+      "clientId": "client_3",
+      "businessPageId": "page_10",
+      "rating": 5,
+      "comment": "Solium iusto tandem umbra asperiores cito tutis caute. Assentator audio cursus solitudo sopor carmen ascit adflicto absque.",
+      "createdAt": "2026-11-24T19:49:06.223Z"
+    },
+    {
+      "reviewId": "review_order_18",
+      "orderId": "order_18",
+      "clientId": "client_2",
+      "businessPageId": "page_7",
+      "rating": 3,
+      "comment": "Cetera ut solutio tero auctus demoror enim territo debilito. Solvo perferendis varietas vere tabernus accedo solitudo censura volubilis.",
+      "createdAt": "2026-12-26T19:49:06.223Z"
+    },
+    {
+      "reviewId": "review_order_19",
+      "orderId": "order_19",
+      "clientId": "client_2",
+      "businessPageId": "page_1",
+      "rating": 3,
+      "comment": "Debeo synagoga civitas. Caritas hic itaque arcus abundans chirographum.",
+      "createdAt": "2026-12-19T19:49:06.223Z"
+    }
+  ],
+  "adminLogs": [
+    {
+      "logId": "log_1",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "block_user",
+      "targetType": "user",
+      "targetId": "client_5",
+      "targetRole": "client",
+      "reason": "Comportement suspect",
+      "details": {
+        "description": "Admin action: block_user"
+      },
+      "timestamp": "2026-12-23T19:49:06.223Z"
+    },
+    {
+      "logId": "log_2",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "unblock_user",
+      "targetType": "user",
+      "targetId": "client_5",
+      "targetRole": "client",
+      "reason": "Vérification terminée",
+      "details": {
+        "description": "Admin action: unblock_user"
+      },
+      "timestamp": "2026-12-10T19:49:06.223Z"
+    },
+    {
+      "logId": "log_3",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "block_business_page",
+      "targetType": "businessPage",
+      "targetId": "page_8",
+      "businessPageType": "product_seller",
+      "reason": "Contenu non conforme",
+      "details": {
+        "description": "Admin action: block_business_page"
+      },
+      "timestamp": "2026-12-29T19:49:06.223Z"
+    },
+    {
+      "logId": "log_4",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "unblock_business_page",
+      "targetType": "businessPage",
+      "targetId": "page_8",
+      "businessPageType": "product_seller",
+      "reason": "Contenu corrigé",
+      "details": {
+        "description": "Admin action: unblock_business_page"
+      },
+      "timestamp": "2026-12-21T19:49:06.223Z"
+    },
+    {
+      "logId": "log_5",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "delete_business_page",
+      "targetType": "businessPage",
+      "targetId": "page_9",
+      "businessPageType": "service_provider",
+      "reason": "Fermeture définitive",
+      "details": {
+        "description": "Admin action: delete_business_page"
+      },
+      "timestamp": "2026-12-24T19:49:06.223Z"
+    },
+    {
+      "logId": "log_6",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "resolve_claim_accept",
+      "targetType": "claim",
+      "targetId": "claim_1",
+      "targetRole": "client",
+      "reason": "Réclamation fondée",
+      "details": {
+        "description": "Admin action: resolve_claim_accept"
+      },
+      "timestamp": "2026-12-10T19:49:06.223Z"
+    },
+    {
+      "logId": "log_7",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "resolve_claim_refuse",
+      "targetType": "claim",
+      "targetId": "claim_2",
+      "targetRole": "entrepreneur",
+      "reason": "Réclamation non fondée",
+      "details": {
+        "description": "Admin action: resolve_claim_refuse"
+      },
+      "timestamp": "2026-12-20T19:49:06.223Z"
+    },
+    {
+      "logId": "log_8",
+      "adminId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "action": "login",
+      "targetType": "user",
+      "targetId": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "targetRole": "admin",
+      "details": {
+        "description": "Admin action: login"
+      },
+      "timestamp": "2026-12-12T19:49:06.223Z"
+    }
+  ],
+  "statusHistory": [
+    {
+      "orderId": "order_1",
+      "status": "pending",
+      "changedBy": "client_5",
+      "note": "Order pending.",
+      "timestamp": "2026-12-16T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_1",
+      "status": "accepted",
+      "changedBy": "entrepreneur_8",
+      "note": "Order accepted.",
+      "timestamp": "2026-12-16T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_1",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_8",
+      "note": "Order in progress.",
+      "timestamp": "2026-12-16T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_1",
+      "status": "completed",
+      "changedBy": "entrepreneur_8",
+      "note": "Order completed.",
+      "timestamp": "2026-12-16T22:49:06.223Z"
+    },
+    {
+      "orderId": "order_2",
+      "status": "pending",
+      "changedBy": "client_4",
+      "note": "Order pending.",
+      "timestamp": "2026-11-21T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_2",
+      "status": "accepted",
+      "changedBy": "entrepreneur_10",
+      "note": "Order accepted.",
+      "timestamp": "2026-11-21T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_2",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_10",
+      "note": "Order in progress.",
+      "timestamp": "2026-11-21T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_2",
+      "status": "completed",
+      "changedBy": "entrepreneur_10",
+      "note": "Order completed.",
+      "timestamp": "2026-11-21T22:49:06.223Z"
+    },
+    {
+      "orderId": "order_3",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-12-25T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_3",
+      "status": "cancelled",
+      "changedBy": "entrepreneur_3",
+      "note": "Order cancelled.",
+      "timestamp": "2026-12-25T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_4",
+      "status": "pending",
+      "changedBy": "client_1",
+      "note": "Order pending.",
+      "timestamp": "2026-11-06T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_4",
+      "status": "accepted",
+      "changedBy": "entrepreneur_6",
+      "note": "Order accepted.",
+      "timestamp": "2026-11-06T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_5",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-11-23T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_5",
+      "status": "accepted",
+      "changedBy": "entrepreneur_10",
+      "note": "Order accepted.",
+      "timestamp": "2026-11-23T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_5",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_10",
+      "note": "Order in progress.",
+      "timestamp": "2026-11-23T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_5",
+      "status": "completed",
+      "changedBy": "entrepreneur_10",
+      "note": "Order completed.",
+      "timestamp": "2026-11-23T22:49:06.223Z"
+    },
+    {
+      "orderId": "order_6",
+      "status": "pending",
+      "changedBy": "client_5",
+      "note": "Order pending.",
+      "timestamp": "2026-11-07T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_7",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-11-13T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_7",
+      "status": "rejected",
+      "changedBy": "entrepreneur_6",
+      "note": "Order rejected.",
+      "timestamp": "2026-11-13T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_8",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-12-02T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_8",
+      "status": "rejected",
+      "changedBy": "entrepreneur_4",
+      "note": "Order rejected.",
+      "timestamp": "2026-12-02T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_9",
+      "status": "pending",
+      "changedBy": "client_4",
+      "note": "Order pending.",
+      "timestamp": "2026-11-25T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_10",
+      "status": "pending",
+      "changedBy": "client_5",
+      "note": "Order pending.",
+      "timestamp": "2026-12-26T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_10",
+      "status": "cancelled",
+      "changedBy": "entrepreneur_1",
+      "note": "Order cancelled.",
+      "timestamp": "2026-12-26T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_11",
+      "status": "pending",
+      "changedBy": "client_5",
+      "note": "Order pending.",
+      "timestamp": "2026-12-21T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_12",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-11-17T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_12",
+      "status": "accepted",
+      "changedBy": "entrepreneur_1",
+      "note": "Order accepted.",
+      "timestamp": "2026-11-17T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_13",
+      "status": "pending",
+      "changedBy": "client_4",
+      "note": "Order pending.",
+      "timestamp": "2026-12-02T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_13",
+      "status": "accepted",
+      "changedBy": "entrepreneur_1",
+      "note": "Order accepted.",
+      "timestamp": "2026-12-02T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_13",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_1",
+      "note": "Order in progress.",
+      "timestamp": "2026-12-02T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_14",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-12-26T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_14",
+      "status": "accepted",
+      "changedBy": "entrepreneur_5",
+      "note": "Order accepted.",
+      "timestamp": "2026-12-26T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_14",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_5",
+      "note": "Order in progress.",
+      "timestamp": "2026-12-26T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_15",
+      "status": "pending",
+      "changedBy": "client_5",
+      "note": "Order pending.",
+      "timestamp": "2026-12-14T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_15",
+      "status": "cancelled",
+      "changedBy": "entrepreneur_9",
+      "note": "Order cancelled.",
+      "timestamp": "2026-12-14T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_16",
+      "status": "pending",
+      "changedBy": "client_5",
+      "note": "Order pending.",
+      "timestamp": "2026-11-18T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_17",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-12-11T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_18",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-12-25T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_18",
+      "status": "accepted",
+      "changedBy": "entrepreneur_7",
+      "note": "Order accepted.",
+      "timestamp": "2026-12-25T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_18",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_7",
+      "note": "Order in progress.",
+      "timestamp": "2026-12-25T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_18",
+      "status": "completed",
+      "changedBy": "entrepreneur_7",
+      "note": "Order completed.",
+      "timestamp": "2026-12-25T22:49:06.223Z"
+    },
+    {
+      "orderId": "order_19",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-12-18T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_19",
+      "status": "accepted",
+      "changedBy": "entrepreneur_1",
+      "note": "Order accepted.",
+      "timestamp": "2026-12-18T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_19",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_1",
+      "note": "Order in progress.",
+      "timestamp": "2026-12-18T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_19",
+      "status": "completed",
+      "changedBy": "entrepreneur_1",
+      "note": "Order completed.",
+      "timestamp": "2026-12-18T22:49:06.223Z"
+    },
+    {
+      "orderId": "order_20",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-11-27T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_20",
+      "status": "cancelled",
+      "changedBy": "entrepreneur_3",
+      "note": "Order cancelled.",
+      "timestamp": "2026-11-27T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_21",
+      "status": "pending",
+      "changedBy": "client_1",
+      "note": "Order pending.",
+      "timestamp": "2026-12-17T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_21",
+      "status": "accepted",
+      "changedBy": "entrepreneur_9",
+      "note": "Order accepted.",
+      "timestamp": "2026-12-17T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_21",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_9",
+      "note": "Order in progress.",
+      "timestamp": "2026-12-17T21:49:06.223Z"
+    },
+    {
+      "orderId": "order_22",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-12-15T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_23",
+      "status": "pending",
+      "changedBy": "client_2",
+      "note": "Order pending.",
+      "timestamp": "2026-12-17T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_24",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-11-17T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_24",
+      "status": "rejected",
+      "changedBy": "entrepreneur_7",
+      "note": "Order rejected.",
+      "timestamp": "2026-11-17T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_25",
+      "status": "pending",
+      "changedBy": "client_3",
+      "note": "Order pending.",
+      "timestamp": "2026-11-18T19:49:06.223Z"
+    },
+    {
+      "orderId": "order_25",
+      "status": "accepted",
+      "changedBy": "entrepreneur_3",
+      "note": "Order accepted.",
+      "timestamp": "2026-11-18T20:49:06.223Z"
+    },
+    {
+      "orderId": "order_25",
+      "status": "in_progress",
+      "changedBy": "entrepreneur_3",
+      "note": "Order in progress.",
+      "timestamp": "2026-11-18T21:49:06.223Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_1",
+      "userId": "client_4",
+      "userName": "Dr. Ethel Gusikowski",
+      "userEmail": "client4@example.com",
+      "subject": "Compte bloqué injustement",
+      "reason": "Calco censura peior videlicet amo perspiciatis aro. Desino curtus barba.",
+      "status": "pending",
+      "createdAt": "2026-12-15T19:49:06.223Z"
+    },
+    {
+      "id": "claim_2",
+      "userId": "client_1",
+      "userName": "Wilmer Conroy",
+      "userEmail": "client1@example.com",
+      "subject": "Compte bloqué injustement",
+      "reason": "Bonus nemo comitatus tempus campana ceno advoco tutamen capio veritatis. Voluntarius vitium deprimo approbo patruus iure theatrum animi vulnero praesentium.",
+      "status": "pending",
+      "createdAt": "2026-12-29T19:49:06.223Z"
+    },
+    {
+      "id": "claim_3",
+      "userId": "client_1",
+      "userName": "Wilmer Conroy",
+      "userEmail": "client1@example.com",
+      "subject": "Page business supprimée par erreur",
+      "reason": "Aer sollicito solitudo creta alienus. Curtus amitto virgo tenax alias tenax aureus baiulus uberrime centum.",
+      "status": "accepted",
+      "createdAt": "2026-12-29T19:49:06.223Z",
+      "resolvedAt": "2026-12-30T19:49:06.223Z",
+      "resolvedBy": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "decisionReason": "Réclamation acceptée par l'admin"
+    },
+    {
+      "id": "claim_4",
+      "userId": "client_2",
+      "userName": "Makayla Pacocha",
+      "userEmail": "client2@example.com",
+      "subject": "Commande non reçue",
+      "reason": "Curso patria somnus vilicus casus decet harum. Cunae pecco consequuntur tergeo.",
+      "status": "accepted",
+      "createdAt": "2026-12-17T19:49:06.223Z",
+      "resolvedAt": "2026-12-18T19:49:06.223Z",
+      "resolvedBy": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "decisionReason": "Réclamation acceptée par l'admin"
+    },
+    {
+      "id": "claim_5",
+      "userId": "client_2",
+      "userName": "Makayla Pacocha",
+      "userEmail": "client2@example.com",
+      "subject": "Page business supprimée par erreur",
+      "reason": "Desidero aperiam canto tricesimus veniam ab velit blandior beatus reiciendis. Ceno accusamus asperiores allatus alii talus.",
+      "status": "accepted",
+      "createdAt": "2026-12-19T19:49:06.223Z",
+      "resolvedAt": "2026-12-20T19:49:06.223Z",
+      "resolvedBy": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "decisionReason": "Réclamation acceptée par l'admin"
+    },
+    {
+      "id": "claim_6",
+      "userId": "client_5",
+      "userName": "Veda Littel",
+      "userEmail": "client5@example.com",
+      "subject": "Problème de paiement",
+      "reason": "Asporto videlicet compello ascisco. Placeat tantum temporibus spiculum tardus facilis torqueo caterva uter dedecor.",
+      "status": "refused",
+      "createdAt": "2026-12-26T19:49:06.223Z",
+      "resolvedAt": "2026-12-27T19:49:06.223Z",
+      "resolvedBy": "GDUdlkkrzfhFm1RtmUCikLewQKJ2",
+      "decisionReason": "Réclamation refusée"
+    }
+  ]
+}

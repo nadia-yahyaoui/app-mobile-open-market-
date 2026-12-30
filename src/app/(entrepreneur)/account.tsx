@@ -1,19 +1,21 @@
 import { useRouter } from "expo-router";
 import {
-    AlertTriangle,
-    LogOut,
-    Mail,
-    MapPin,
-    Phone
+  AlertTriangle,
+  LogOut,
+  Mail,
+  MapPin,
+  Phone,
 } from "lucide-react-native";
 import {
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
+
+import { EntrepreneurHeader } from "../../components/common/EntrepreneurHeader";
 import { COLORS, FONTS } from "../../constants/theme";
 import { useAuth } from "../../hooks/use-auth";
 import { logoutUser } from "../../services/auth.service";
@@ -43,67 +45,70 @@ export default function EntrepreneurAccountScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>
-            {user?.displayName?.charAt(0) || "E"}
+    <View style={styles.screen}>
+      <EntrepreneurHeader title="Mon compte" />
+      <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>
+              {user?.displayName?.charAt(0) || "E"}
+            </Text>
+          </View>
+          <Text style={styles.name}>{user?.displayName}</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.sectionTitle}>Informations personnelles</Text>
+          <View style={styles.infoRow}>
+            <Mail size={18} color={COLORS.textMuted} />
+            <Text style={styles.infoText}>{user?.email}</Text>
+          </View>
+          <View style={styles.infoRow}>
+            <Phone size={18} color={COLORS.textMuted} />
+            <Text style={styles.infoText}>
+              {user?.phone || "Non renseigné"}
+            </Text>
+          </View>
+          <View style={styles.infoRow}>
+            <MapPin size={18} color={COLORS.textMuted} />
+            <Text style={styles.infoText}>
+              {user?.address?.city || "Non renseigné"}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.card}>
+          <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
+            <LogOut size={20} color={COLORS.text} />
+            <Text style={styles.logoutText}>Se déconnecter</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={[styles.card, styles.dangerCard]}>
+          <View style={styles.dangerHeader}>
+            <AlertTriangle size={20} color={COLORS.danger} />
+            <Text style={styles.dangerTitle}>Zone de danger</Text>
+          </View>
+          <Text style={styles.dangerDesc}>
+            La suppression de votre compte entraînera la perte de toutes vos
+            Business Pages, commandes et données.
           </Text>
+          <TouchableOpacity
+            style={styles.deleteBtn}
+            onPress={handleDeleteAccount}
+          >
+            <Text style={styles.deleteText}>Supprimer mon compte</Text>
+          </TouchableOpacity>
         </View>
-        <Text style={styles.name}>{user?.displayName}</Text>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Informations personnelles</Text>
-        <View style={styles.infoRow}>
-          <Mail size={18} color={COLORS.textMuted} />
-          <Text style={styles.infoText}>{user?.email}</Text>
-        </View>
-        <View style={styles.infoRow}>
-          <Phone size={18} color={COLORS.textMuted} />
-          <Text style={styles.infoText}>{user?.phone || "Non renseigné"}</Text>
-        </View>
-        <View style={styles.infoRow}>
-          <MapPin size={18} color={COLORS.textMuted} />
-          <Text style={styles.infoText}>
-            {user?.address?.city || "Non renseigné"}
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.card}>
-        <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
-          <LogOut size={20} color={COLORS.text} />
-          <Text style={styles.logoutText}>Se déconnecter</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* ZONE DE DANGER */}
-      <View style={[styles.card, styles.dangerCard]}>
-        <View style={styles.dangerHeader}>
-          <AlertTriangle size={20} color={COLORS.danger} />
-          <Text style={styles.dangerTitle}>Zone de danger</Text>
-        </View>
-        <Text style={styles.dangerDesc}>
-          La suppression de votre compte entraînera la perte de toutes vos
-          Business Pages, commandes et données.
-        </Text>
-        <TouchableOpacity
-          style={styles.deleteBtn}
-          onPress={handleDeleteAccount}
-        >
-          <Text style={styles.deleteText}>Supprimer mon compte</Text>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: COLORS.background },
   container: {
     padding: 24,
-    backgroundColor: COLORS.background,
-    paddingTop: 60,
     paddingBottom: 40,
   },
   header: { alignItems: "center", marginBottom: 30 },

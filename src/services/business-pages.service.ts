@@ -8,7 +8,8 @@ import {
   query,
   serverTimestamp,
   updateDoc,
-  where
+  where,
+  writeBatch,
 } from "firebase/firestore";
 import { BusinessPage } from "../types/business-page";
 import { db } from "./firebase";
@@ -95,3 +96,58 @@ export async function getTopBusinessPages(
   // Tri côté client par rating décroissant
   return pages.sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, max);
 }
+
+/** Soft delete : place la page dans la corbeille pendant 30 jours */
+export async function softDeleteBusinessPage(pageId: string) {
+  await updateDoc(doc(db, COL, pageId), {
+    status: "deleted",
+    deletedAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+/** Restaure une page depuis la corbeille (avant 30 jours) */
+export async function restoreBusinessPage(pageId: string) {
+  await updateDoc(doc(db, COL, pageId), {
+    status: "active",
+    deletedAt: null,
+    updatedAt: serverTimestamp(),
+  });
+}
+
+/** Suppression définitive (manuelle ou après 30 jours) */
+export async function hardDeleteBusinessPage(pageId: string) {
+  // 1. Supprimer toutes les offres de la page
+  const offersSnap = await getDocs(collection(db, COL, pageId, "offers"));
+  const batch = writeBatch(db);
+  offersSnap.docs.forEach((d) => batch.delete(d.ref));
+  await batch.commit();
+
+  // 2. Supprimer la page elle-même
+  await deleteDoc(doc(db, COL, pageId));
+}
+
+/**
+ * Purge les pages supprimées depuis plus de 30 jours.
+ * À appeler au chargement de la liste des pages (fallback si pas de Cloud Function).
+ */
+export async function purgeExpiredDeletedPages(ownerUserId: string) {
+  const q = query(
+    collection(db, COL),
+    where("ownerUserId", "==", ownerUserId),
+    where("status", "==", "deleted"),
+  );
+  const snap = await getDocs(q);
+  const now = Date.now();
+  const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
+
+  for (const d of snap.docs) {
+    const data = d.data() as any;
+    const deletedAt = data.deletedAt?.toDate?.() ?? data.deletedAt;
+    if (deletedAt && now - new Date(deletedAt).getTime() > THIRTY_DAYS) {
+      await hardDeleteBusinessPage(d.id);
+    }
+  }
+}
+
+export const getBusinessPageById = getBusinessPage;

@@ -1,25 +1,48 @@
-import { useRouter } from "expo-router";
-import { MapPin, Plus } from "lucide-react-native";
-import { useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { MapPin, Plus, RotateCcw, Trash2 } from "lucide-react-native";
+import { useCallback, useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    Image,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
+import { EntrepreneurHeader } from "../../../components/common/EntrepreneurHeader";
+import { ConfirmModal } from "../../../components/ui/confirm-modal";
+
 import { COLORS, FONTS } from "../../../constants/theme";
+
 import { useBusinessPages } from "../../../hooks/use-business-pages";
+import { useConfirm } from "../../../hooks/use-confirm";
+
+import {
+  hardDeleteBusinessPage,
+  restoreBusinessPage,
+} from "../../../services/business-pages.service";
 
 export default function BusinessPagesListScreen() {
   const router = useRouter();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { pages, loading } = useBusinessPages();
+  const { pages, deletedPages, loading, refresh } = useBusinessPages();
+  const [showTrash, setShowTrash] = useState(false);
+  const {
+    config: confirmConfig,
+    busy,
+    ask,
+    close,
+    handleConfirm,
+  } = useConfirm();
 
-  if (loading)
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
+
+  if (loading) {
     return (
       <ActivityIndicator
         size="large"
@@ -27,40 +50,92 @@ export default function BusinessPagesListScreen() {
         style={{ flex: 1 }}
       />
     );
+  }
+
+  const data = showTrash ? deletedPages : pages;
+
+  const handleRestore = async (pageId: string) => {
+    await restoreBusinessPage(pageId);
+    refresh();
+  };
+
+  const handleHardDelete = (pageId: string) => {
+    ask({
+      title: "Supprimer définitivement ?",
+      message:
+        "Cette action est irréversible. La page et toutes ses offres seront supprimées immédiatement.",
+      confirmText: "Supprimer définitivement",
+      destructive: true,
+      onConfirm: async () => {
+        await hardDeleteBusinessPage(pageId);
+        refresh();
+      },
+    });
+  };
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Mes Business Pages</Text>
+      <EntrepreneurHeader title="Mes Business Pages" />
+
+      {/* Onglets Actives / Corbeille */}
+      <View style={styles.tabBar}>
+        <TouchableOpacity
+          style={[styles.tabBtn, !showTrash && styles.tabBtnActive]}
+          onPress={() => setShowTrash(false)}
+        >
+          <Text style={[styles.tabText, !showTrash && styles.tabTextActive]}>
+            Actives ({pages.length})
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tabBtn, showTrash && styles.tabBtnActive]}
+          onPress={() => setShowTrash(true)}
+        >
+          <Trash2
+            size={14}
+            color={showTrash ? COLORS.primary : COLORS.textMuted}
+          />
+          <Text style={[styles.tabText, showTrash && styles.tabTextActive]}>
+            Corbeille ({deletedPages.length})
+          </Text>
+        </TouchableOpacity>
       </View>
 
       <FlatList
-        data={pages}
+        data={data}
         keyExtractor={(item) => item.businessPageId}
         contentContainerStyle={{ padding: 24, paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <View style={styles.emptyState}>
-            <Text style={{ fontSize: 50, marginBottom: 16 }}>🏪</Text>
-            <Text style={styles.emptyTitle}>Aucune page créée</Text>
-            <Text style={styles.emptyText}>
-              Commencez par créer votre première vitrine pour vendre vos
-              produits ou services.
+            <Text style={{ fontSize: 50, marginBottom: 16 }}>
+              {showTrash ? "🗑️" : "🏪"}
             </Text>
-            <TouchableOpacity
-              style={styles.emptyBtn}
-              onPress={() =>
-                router.push("/(entrepreneur)/business-pages/create")
-              }
-            >
-              <Text style={styles.emptyBtnText}>Créer ma première page</Text>
-            </TouchableOpacity>
+            <Text style={styles.emptyTitle}>
+              {showTrash ? "Corbeille vide" : "Aucune page créée"}
+            </Text>
+            <Text style={styles.emptyText}>
+              {showTrash
+                ? "Les pages supprimées apparaissent ici pendant 30 jours."
+                : "Commencez par créer votre première vitrine pour vendre vos produits ou services."}
+            </Text>
+            {!showTrash && (
+              <TouchableOpacity
+                style={styles.emptyBtn}
+                onPress={() =>
+                  router.push("/(entrepreneur)/business-pages/create")
+                }
+              >
+                <Text style={styles.emptyBtnText}>Créer ma première page</Text>
+              </TouchableOpacity>
+            )}
           </View>
         }
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.card}
             onPress={() =>
+              !showTrash &&
               router.push(
                 `/(entrepreneur)/business-pages/${item.businessPageId}/edit`,
               )
@@ -77,7 +152,13 @@ export default function BusinessPagesListScreen() {
                 </View>
               )}
               <View style={styles.badge}>
-                <Text style={styles.badgeText}>Actif</Text>
+                <Text style={styles.badgeText}>
+                  {item.status === "blocked"
+                    ? "Bloqué"
+                    : item.status === "deleted"
+                      ? "Supprimée"
+                      : "Actif"}
+                </Text>
               </View>
             </View>
 
@@ -91,33 +172,81 @@ export default function BusinessPagesListScreen() {
                 <MapPin size={14} color={COLORS.textMuted} />
                 <Text style={styles.locationText}>{item.city}</Text>
               </View>
-              <Text style={styles.manageText}>Gérer →</Text>
+              {showTrash ? (
+                <View style={styles.trashActions}>
+                  <TouchableOpacity
+                    style={styles.restoreBtn}
+                    onPress={() => handleRestore(item.businessPageId)}
+                  >
+                    <RotateCcw size={14} color={COLORS.accent} />
+                    <Text style={styles.restoreText}>Restaurer</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.hardDeleteBtn}
+                    onPress={() => handleHardDelete(item.businessPageId)}
+                  >
+                    <Trash2 size={14} color={COLORS.danger} />
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <Text style={styles.manageText}>Gérer →</Text>
+              )}
             </View>
           </TouchableOpacity>
         )}
       />
 
-      <TouchableOpacity
-        style={styles.fab}
-        onPress={() => router.push("/(entrepreneur)/business-pages/create")}
-      >
-        <Plus size={28} color={COLORS.surface} />
-      </TouchableOpacity>
+      {!showTrash && (
+        <TouchableOpacity
+          style={styles.fab}
+          onPress={() => router.push("/(entrepreneur)/business-pages/create")}
+        >
+          <Plus size={28} color={COLORS.surface} />
+        </TouchableOpacity>
+      )}
+
+      <ConfirmModal
+        visible={!!confirmConfig}
+        title={confirmConfig?.title ?? ""}
+        message={confirmConfig?.message ?? ""}
+        confirmText={confirmConfig?.confirmText}
+        cancelText={confirmConfig?.cancelText}
+        destructive={confirmConfig?.destructive ?? true}
+        loading={busy}
+        onCancel={close}
+        onConfirm={handleConfirm}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  header: {
-    padding: 24,
-    paddingTop: 60,
-    backgroundColor: COLORS.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+  tabBar: {
+    flexDirection: "row",
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    gap: 8,
   },
-  title: { fontSize: 28, fontFamily: FONTS.bold, color: COLORS.text },
-
+  tabBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: 12,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  tabBtnActive: { backgroundColor: "#EEF2FF", borderColor: COLORS.primary },
+  tabText: {
+    fontSize: 13,
+    fontFamily: FONTS.medium,
+    color: COLORS.textMuted,
+  },
+  tabTextActive: { color: COLORS.primary, fontFamily: FONTS.bold },
   card: {
     backgroundColor: COLORS.surface,
     padding: 20,
@@ -178,7 +307,22 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
   },
   manageText: { fontSize: 14, fontFamily: FONTS.bold, color: COLORS.primary },
-
+  trashActions: { flexDirection: "row", alignItems: "center", gap: 8 },
+  restoreBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: "#D1FAE5",
+  },
+  restoreText: { fontSize: 12, fontFamily: FONTS.bold, color: COLORS.accent },
+  hardDeleteBtn: {
+    padding: 6,
+    borderRadius: 8,
+    backgroundColor: "#FEE2E2",
+  },
   emptyState: { alignItems: "center", marginTop: 60, paddingHorizontal: 20 },
   emptyTitle: {
     fontSize: 20,
@@ -201,7 +345,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   emptyBtnText: { color: COLORS.surface, fontFamily: FONTS.bold },
-
   fab: {
     position: "absolute",
     bottom: 30,

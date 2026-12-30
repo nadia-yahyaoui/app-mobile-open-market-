@@ -1,11 +1,11 @@
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
-import { BusinessProfile } from "../types/business-page";
+import { BusinessPage } from "../types/business-page";
 import { Order } from "../types/order";
 
 export const generateAndShareInvoice = async (
   order: Order,
-  businessProfile: BusinessProfile,
+  businessPage: BusinessPage,
   invoiceNumber: string,
 ) => {
   // Calcul de la TVA simulée (ex: 20%)
@@ -36,9 +36,9 @@ export const generateAndShareInvoice = async (
           <div>
             <div class="title">FACTURE</div>
             <div class="info" style="margin-top: 10px;">
-              <strong>${businessProfile.businessName}</strong><br/>
-              ${businessProfile.city}<br/>
-              ${businessProfile.phone}
+              <strong>${businessPage.businessName}</strong><br/>
+              ${businessPage.city}<br/>
+              ${businessPage.phone}
             </div>
           </div>
           <div class="info" style="text-align: right;">

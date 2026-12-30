@@ -1,115 +1,200 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { ArrowLeft, Minus, Plus } from "lucide-react-native";
+import { useEffect, useState } from "react";
 import {
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
+
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
-import { COLORS } from "../../../constants/theme";
+import { COLORS, FONTS } from "../../../constants/theme";
 import { useAuth } from "../../../hooks/use-auth";
+import { getBusinessPageById } from "../../../services/business-pages.service";
+import { getOfferById } from "../../../services/offers.service";
 import { createOrder } from "../../../services/orders.service";
+import { Offer } from "../../../types/offer";
 
 export default function CheckoutScreen() {
   const router = useRouter();
   const { user } = useAuth();
-  const { offerId, profileId } = useLocalSearchParams<{
+
+  const {
+    offerId,
+    pageId,
+    quantity: initialQuantity,
+  } = useLocalSearchParams<{
     offerId: string;
-    profileId: string;
+    pageId: string;
+    quantity?: string;
   }>();
 
-  // Dans un vrai cas, on récupérerait les infos de l'offre via Firestore (offerId) pour avoir le prix exact.
-  // Pour cet exemple, on simule le prix.
-  const [price] = useState(25.0);
-  const [quantity, setQuantity] = useState("1");
+  const [offer, setOffer] = useState<Offer | null>(null);
+  const [ownerId, setOwnerId] = useState("");
+  const [quantity, setQuantity] = useState(
+    Math.max(1, Number(initialQuantity) || 1),
+  );
   const [address, setAddress] = useState("");
   const [loading, setLoading] = useState(false);
+  const [initialLoading, setInitialLoading] = useState(true);
+
+  const goBack = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace("/(client)/orders");
+  };
+
+  useEffect(() => {
+    (async () => {
+      try {
+        if (offerId) setOffer(await getOfferById(offerId));
+        if (pageId) {
+          const page = await getBusinessPageById(pageId);
+          if (!page) throw new Error("Profil professionnel introuvable.");
+          setOwnerId(page.ownerUserId);
+        }
+      } catch (e) {
+        console.warn("Erreur chargement checkout", e);
+      } finally {
+        setInitialLoading(false);
+      }
+    })();
+  }, [offerId, pageId]);
 
   const onSubmit = async () => {
-    if (!user || !profileId) return;
-    if (!address)
-      return Alert.alert(
-        "Erreur",
-        "Veuillez saisir votre adresse de livraison.",
-      );
+    if (!user || !offer || !ownerId || !pageId) return;
+
+    if (!address.trim()) {
+      const msg = "Veuillez saisir votre adresse.";
+      if (Platform.OS === "web") window.alert(msg);
+      else Alert.alert("Erreur", msg);
+      return;
+    }
+
+    const isProduct = offer.offerType === "product";
+    const maxQuantity = isProduct ? Math.max(0, offer.stock ?? 0) : 1;
+
+    if (isProduct) {
+      if (maxQuantity <= 0) {
+        const msg = "Ce produit n'est plus disponible.";
+        if (Platform.OS === "web") window.alert(msg);
+        else Alert.alert("Rupture de stock", msg);
+        return;
+      }
+
+      if (quantity > maxQuantity) {
+        const msg = "Quantité demandée indisponible.";
+        if (Platform.OS === "web") window.alert(msg);
+        else Alert.alert("Stock insuffisant", msg);
+        return;
+      }
+    }
 
     setLoading(true);
+
     try {
       await createOrder({
         clientId: user.uid,
-        businessProfileId: profileId,
-        ownerUserId: "id_du_proprietaire_du_profil", // À récupérer via le profil
+        businessPageId: pageId,
+        ownerUserId: ownerId,
         items: [
           {
-            itemId: offerId || "temp_id",
-            itemType: "product",
-            name: "Produit commandé",
-            unitPrice: price,
-            quantity: parseInt(quantity),
+            itemId: offer.offerId,
+            itemType: offer.offerType,
+            name: offer.name,
+            unitPrice: offer.price,
+            quantity: isProduct ? quantity : 1,
+            ...(offer.images?.[0] ? { imageURL: offer.images[0] } : {}),
           },
         ],
-        totalAmount: price * parseInt(quantity),
-        currency: "EUR",
+        totalAmount: offer.price * (isProduct ? quantity : 1),
+        currency: offer.currency || "TND",
         status: "pending",
         paymentStatus: "unpaid",
         deliveryAddress: {
-          city: "Casablanca",
-          street: address,
-          zipCode: "20000",
+          city: "",
+          street: address.trim(),
+          zipCode: "",
         },
       });
 
-      Alert.alert(
-        "Commande validée ! 🎉",
-        "Vous recevrez une notification quand le vendeur acceptera.",
-      );
+      const okMsg = "Votre commande a été créée !";
+      if (Platform.OS === "web") window.alert(okMsg);
+      else Alert.alert("Succès", okMsg);
+
       router.replace("/(client)/orders");
-    } catch (error: any) {
-      Alert.alert("Erreur", error.message);
+    } catch (e: any) {
+      const msg = e?.message || "Erreur lors de la création de la commande.";
+      if (Platform.OS === "web") window.alert(msg);
+      else Alert.alert("Erreur", msg);
     } finally {
       setLoading(false);
     }
   };
 
+  if (initialLoading || !offer) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={COLORS.primary} />
+      </View>
+    );
+  }
+
+  const isProduct = offer.offerType === "product";
+  const maxQuantity = isProduct ? Math.max(0, offer.stock ?? 0) : 1;
+
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Finaliser la commande</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backBtn} onPress={goBack}>
+          <ArrowLeft size={22} color={COLORS.text} />
+        </TouchableOpacity>
+        <Text style={styles.title}>Finaliser la commande</Text>
+        <View style={{ width: 24 }} />
+      </View>
 
       <View style={styles.card}>
-        <View style={styles.row}>
-          <Text style={styles.label}>Quantité</Text>
-          <View style={styles.counter}>
-            <TouchableOpacity
-              onPress={() =>
-                setQuantity(String(Math.max(1, parseInt(quantity) - 1)))
-              }
-              style={styles.counterBtn}
-            >
-              <Text style={styles.counterText}>-</Text>
-            </TouchableOpacity>
-            <Text style={styles.counterValue}>{quantity}</Text>
-            <TouchableOpacity
-              onPress={() => setQuantity(String(parseInt(quantity) + 1))}
-              style={styles.counterBtn}
-            >
-              <Text style={styles.counterText}>+</Text>
-            </TouchableOpacity>
+        <Text style={styles.offerName}>{offer.name}</Text>
+        <Text style={styles.offerPrice}>{offer.price.toFixed(2)} TND</Text>
+
+        {isProduct && (
+          <View style={styles.row}>
+            <Text style={styles.label}>Quantité</Text>
+            <View style={styles.counter}>
+              <TouchableOpacity
+                style={styles.counterBtn}
+                onPress={() => setQuantity((p) => Math.max(1, p - 1))}
+                disabled={quantity <= 1}
+              >
+                <Minus size={16} color={COLORS.text} />
+              </TouchableOpacity>
+
+              <Text style={styles.counterValue}>{quantity}</Text>
+
+              <TouchableOpacity
+                style={styles.counterBtn}
+                onPress={() => setQuantity((p) => Math.min(p + 1, maxQuantity))}
+                disabled={quantity >= maxQuantity}
+              >
+                <Plus size={16} color={COLORS.text} />
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
+        )}
 
         <View style={styles.divider} />
-
-        <Text style={styles.label}>Total à payer</Text>
+        <Text style={styles.label}>Total</Text>
         <Text style={styles.totalPrice}>
-          {(price * parseInt(quantity)).toFixed(2)} €
-        </Text>
-        <Text style={styles.paymentNote}>
-          Paiement à la livraison ou par virement (géré manuellement par le
-          vendeur).
+          {(offer.price * (isProduct ? quantity : 1)).toFixed(2)} TND
         </Text>
       </View>
 
@@ -125,81 +210,88 @@ export default function CheckoutScreen() {
       </View>
 
       <Button
-        title={loading ? "Validation..." : `Confirmer la commande`}
+        title={loading ? "Validation..." : "Confirmer la commande"}
         onPress={onSubmit}
         loading={loading}
         variant="secondary"
-        style={{ marginTop: 16 }}
+        style={{ marginTop: 12 }}
       />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 24,
-    backgroundColor: COLORS.background,
+  container: { flex: 1, backgroundColor: COLORS.background },
+  content: { paddingBottom: 100 },
+  center: { flex: 1, justifyContent: "center", alignItems: "center" },
+
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 24,
     paddingTop: 60,
+    paddingBottom: 16,
+    backgroundColor: COLORS.surface,
+    marginBottom: 8,
   },
-  title: {
-    fontSize: 28,
-    fontWeight: "800",
-    color: COLORS.text,
-    marginBottom: 24,
-  },
+  backBtn: { padding: 4 },
+  title: { fontSize: 20, fontFamily: FONTS.bold, color: COLORS.text },
+
   card: {
     backgroundColor: COLORS.surface,
     padding: 20,
     borderRadius: 20,
-    marginBottom: 16,
-    shadowColor: "#000",
-    shadowOpacity: 0.05,
-    shadowRadius: 15,
-    elevation: 3,
+    marginHorizontal: 24,
+    marginTop: 16,
+  },
+  offerName: { fontSize: 18, fontFamily: FONTS.bold, color: COLORS.text },
+  offerPrice: {
+    fontSize: 16,
+    fontFamily: FONTS.semiBold,
+    color: COLORS.primary,
+    marginTop: 4,
   },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    marginTop: 16,
   },
-  label: { fontSize: 16, fontWeight: "600", color: COLORS.textMuted },
-  counter: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: COLORS.background,
-    borderRadius: 12,
-    padding: 4,
+  label: {
+    fontSize: 14,
+    fontFamily: FONTS.semiBold,
+    color: COLORS.textMuted,
   },
+  counter: { flexDirection: "row", alignItems: "center", gap: 12 },
   counterBtn: {
-    width: 36,
-    height: 36,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: COLORS.background,
+    borderWidth: 1,
+    borderColor: COLORS.border,
     justifyContent: "center",
     alignItems: "center",
   },
-  counterText: { fontSize: 20, fontWeight: "600", color: COLORS.text },
   counterValue: {
     fontSize: 16,
-    fontWeight: "700",
+    fontFamily: FONTS.bold,
     color: COLORS.text,
-    marginHorizontal: 12,
+    minWidth: 24,
+    textAlign: "center",
   },
   divider: { height: 1, backgroundColor: COLORS.border, marginVertical: 16 },
   totalPrice: {
-    fontSize: 32,
-    fontWeight: "800",
+    fontSize: 28,
+    fontFamily: FONTS.bold,
     color: COLORS.primary,
-    marginTop: 8,
-  },
-  paymentNote: {
-    fontSize: 12,
-    color: COLORS.textMuted,
-    marginTop: 8,
-    fontStyle: "italic",
+    marginTop: 4,
   },
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
+    fontSize: 17,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
-    marginBottom: 16,
+    marginBottom: 12,
   },
 });

@@ -1,2 +1,5 @@
 import { useAuthContext } from "../context/auth-context";
-export const useAuth = () => useAuthContext();
+
+export function useAuth() {
+  return useAuthContext();
+}

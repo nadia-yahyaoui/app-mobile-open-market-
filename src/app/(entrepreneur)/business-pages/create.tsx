@@ -8,7 +8,9 @@ import {
   Text,
   View,
 } from "react-native";
+
 import { ImagePicker } from "../../../components/business-page/image-picker";
+import { EntrepreneurHeader } from "../../../components/common/EntrepreneurHeader";
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { COLORS, FONTS } from "../../../constants/theme";
@@ -55,7 +57,8 @@ export default function CreateBusinessPageScreen() {
         orderCount: 0,
         status: "active",
         isDefault: false,
-      });
+        invoiceSequence: 0,
+      } as any);
 
       Alert.alert("Succès 🎉", "Votre Business Page est en ligne !");
       router.replace("/(entrepreneur)/business-pages");
@@ -67,116 +70,111 @@ export default function CreateBusinessPageScreen() {
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      <Text style={styles.headerTitle}>Créer votre Business Page</Text>
-
-      <View style={styles.typeContainer}>
-        <Pressable
-          style={[
-            styles.typeCard,
-            type === "product_seller" && styles.typeCardActive,
-          ]}
-          onPress={() => setType("product_seller")}
-        >
-          <Text style={styles.typeIcon}>📦</Text>
-          <Text
-            style={[
-              styles.typeText,
-              type === "product_seller" && styles.typeTextActive,
-            ]}
-          >
-            Vendeur
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[
-            styles.typeCard,
-            type === "service_provider" && styles.typeCardActive,
-          ]}
-          onPress={() => setType("service_provider")}
-        >
-          <Text style={styles.typeIcon}>🛠️</Text>
-          <Text
-            style={[
-              styles.typeText,
-              type === "service_provider" && styles.typeTextActive,
-            ]}
-          >
-            Prestataire
-          </Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.card}>
-        <View style={styles.imageWrapper}>
-          <ImagePicker
-            currentImage={logoURL}
-            onImageUploaded={(url: string) => setLogoURL(url)}
-          />
-          <Text style={styles.imageHint}>Ajoutez un logo attractif</Text>
-        </View>
-        <Input
-          label="Nom de la page *"
-          value={businessName}
-          onChangeText={setBusinessName}
-          placeholder="Ex: Les Délices de Sarah"
-        />
-        <Input
-          label="Description *"
-          value={description}
-          onChangeText={setDescription}
-          multiline
-          numberOfLines={3}
-          placeholder="Décrivez votre activité..."
-        />
-        <View style={styles.row}>
-          <View style={{ flex: 1, marginRight: 8 }}>
-            <Input
-              label="Ville *"
-              value={city}
-              onChangeText={setCity}
-              placeholder="Ex: Tunis"
-            />
-          </View>
-          <View style={{ flex: 1, marginLeft: 8 }}>
-            <Input
-              label="Téléphone *"
-              value={phone}
-              onChangeText={setPhone}
-              keyboardType="phone-pad"
-              placeholder="98..."
-            />
-          </View>
-        </View>
-      </View>
-
-      <Button
-        title={loading ? "Création..." : "Créer ma page ✨"}
-        onPress={onSubmit}
-        loading={loading}
-        variant="secondary"
-        style={{ marginTop: 16 }}
+    <View style={styles.screen}>
+      <EntrepreneurHeader
+        title="Créer une Business Page"
+        showBack
+        onBack={() => router.back()}
       />
-    </ScrollView>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.typeContainer}>
+          <Pressable
+            style={[
+              styles.typeCard,
+              type === "product_seller" && styles.typeCardActive,
+            ]}
+            onPress={() => setType("product_seller")}
+          >
+            <Text style={styles.typeIcon}>📦</Text>
+            <Text
+              style={[
+                styles.typeText,
+                type === "product_seller" && styles.typeTextActive,
+              ]}
+            >
+              Vendeur
+            </Text>
+          </Pressable>
+          <Pressable
+            style={[
+              styles.typeCard,
+              type === "service_provider" && styles.typeCardActive,
+            ]}
+            onPress={() => setType("service_provider")}
+          >
+            <Text style={styles.typeIcon}>🛠️</Text>
+            <Text
+              style={[
+                styles.typeText,
+                type === "service_provider" && styles.typeTextActive,
+              ]}
+            >
+              Prestataire
+            </Text>
+          </Pressable>
+        </View>
+
+        <View style={styles.card}>
+          <View style={styles.imageWrapper}>
+            <ImagePicker
+              currentImage={logoURL}
+              onImageUploaded={(url: string) => setLogoURL(url)}
+            />
+            <Text style={styles.imageHint}>Ajoutez un logo attractif</Text>
+          </View>
+          <Input
+            label="Nom de la page *"
+            value={businessName}
+            onChangeText={setBusinessName}
+            placeholder="Ex: Les Délices de Sarah"
+          />
+          <Input
+            label="Description *"
+            value={description}
+            onChangeText={setDescription}
+            multiline
+            numberOfLines={3}
+            placeholder="Décrivez votre activité..."
+          />
+          <View style={styles.row}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Input
+                label="Ville *"
+                value={city}
+                onChangeText={setCity}
+                placeholder="Ex: Tunis"
+              />
+            </View>
+            <View style={{ flex: 1, marginLeft: 8 }}>
+              <Input
+                label="Téléphone *"
+                value={phone}
+                onChangeText={setPhone}
+                keyboardType="phone-pad"
+                placeholder="98..."
+              />
+            </View>
+          </View>
+        </View>
+
+        <Button
+          title={loading ? "Création..." : "Créer ma page ✨"}
+          onPress={onSubmit}
+          loading={loading}
+          variant="secondary"
+          style={{ marginTop: 16 }}
+        />
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 24,
-    backgroundColor: COLORS.background,
-    paddingTop: 60,
-    paddingBottom: 40,
-  },
-  headerTitle: {
-    fontSize: 28,
-    fontFamily: FONTS.bold,
-    color: COLORS.text,
-    marginBottom: 24,
-  },
+  screen: { flex: 1, backgroundColor: COLORS.background },
+  container: { padding: 24, paddingBottom: 40 },
   typeContainer: { flexDirection: "row", gap: 16, marginBottom: 24 },
   typeCard: {
     flex: 1,

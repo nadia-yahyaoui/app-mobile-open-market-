@@ -1,224 +1,513 @@
-import { Link, useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { Clock, Package, Plus, Store, Wrench } from "lucide-react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-    ActivityIndicator,
-    FlatList,
-    Image,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
-import { COLORS } from "../../../constants/theme";
-import { useOffers } from "../../../hooks/use-offers";
 
-export default function OffersScreen() {
-  const { profileId } = useLocalSearchParams<{ profileId: string }>();
+import { EntrepreneurHeader } from "../../../components/common/EntrepreneurHeader";
+import { COLORS, FONTS } from "../../../constants/theme";
+import { useBusinessPages } from "../../../hooks/use-business-pages";
+import { getOffersByPage } from "../../../services/offers.service";
+import { Offer } from "../../../types/offer";
+
+export default function OffersListScreen() {
   const router = useRouter();
-  const { offers, loading } = useOffers(profileId);
+  const { pageId } = useLocalSearchParams<{ pageId?: string }>();
+  const { pages, loading: loadingPages } = useBusinessPages();
 
-  if (loading) {
+  const [selectedPageId, setSelectedPageId] = useState<string | undefined>(
+    pageId,
+  );
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [loadingOffers, setLoadingOffers] = useState(true);
+
+  const refresh = useCallback(async () => {
+    if (!selectedPageId) {
+      setOffers([]);
+      setLoadingOffers(false);
+      return;
+    }
+    setLoadingOffers(true);
+    try {
+      setOffers(await getOffersByPage(selectedPageId));
+    } finally {
+      setLoadingOffers(false);
+    }
+  }, [selectedPageId]);
+
+  useEffect(() => {
+    if (!selectedPageId && pages.length > 0) {
+      setSelectedPageId(pages[0].businessPageId);
+    }
+  }, [pages, selectedPageId]);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
+
+  const selectedPage = useMemo(
+    () => pages.find((p) => p.businessPageId === selectedPageId),
+    [pages, selectedPageId],
+  );
+
+  const isProductPage = selectedPage?.type === "product_seller";
+
+  const availableCount = useMemo(
+    () =>
+      offers.filter((o: any) =>
+        isProductPage ? (o.stock ?? 0) > 0 : o.isAvailable !== false,
+      ).length,
+    [offers, isProductPage],
+  );
+
+  if (loadingPages) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
-      </View>
+      <ActivityIndicator
+        size="large"
+        color={COLORS.primary}
+        style={{ flex: 1 }}
+      />
     );
   }
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.title}>Mon Catalogue</Text>
-      </View>
+      <EntrepreneurHeader title="Mes offres" />
 
-      <FlatList
-        data={offers}
-        keyExtractor={(o) => o.offerId}
-        contentContainerStyle={{ padding: 24, paddingBottom: 100 }}
-        showsVerticalScrollIndicator={false}
-        ListEmptyComponent={
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyIcon}>🛒</Text>
-            <Text style={styles.emptyTitle}>Votre catalogue est vide</Text>
-            <Text style={styles.emptyText}>
-              Ajoutez votre premier produit ou service pour commencer à vendre.
-            </Text>
-          </View>
-        }
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            {/* Image de l'offre */}
-            <View style={styles.imageContainer}>
-              {item.images && item.images.length > 0 ? (
-                <Image source={{ uri: item.images[0] }} style={styles.image} />
-              ) : (
-                <View style={styles.imagePlaceholder}>
-                  <Text style={{ fontSize: 24 }}>
-                    {item.offerType === "product" ? "📦" : "🛠️"}
-                  </Text>
-                </View>
-              )}
-            </View>
-
-            <View style={styles.cardContent}>
-              <View style={styles.cardHeader}>
-                <Text style={styles.offerName} numberOfLines={1}>
-                  {item.name}
-                </Text>
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>
-                    {item.isAvailable ? "En ligne" : "Masqué"}
-                  </Text>
-                </View>
-              </View>
-
-              <Text style={styles.price}>{item.price.toFixed(2)} €</Text>
-
-              <View style={styles.cardFooter}>
-                <Text style={styles.stock}>
-                  {item.offerType === "product"
-                    ? `Stock: ${item.stock}`
-                    : `Durée: ${item.duration} min`}
-                </Text>
+      {/* Sélecteur de pages */}
+      {pages.length > 1 && (
+        <View style={styles.pageSelectorWrap}>
+          <FlatList
+            horizontal
+            data={pages}
+            keyExtractor={(p) => p.businessPageId}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.pageSelector}
+            style={styles.pageSelectorList}
+            renderItem={({ item }) => {
+              const active = item.businessPageId === selectedPageId;
+              return (
                 <TouchableOpacity
-                  style={styles.editBtn}
+                  style={[styles.pageChip, active && styles.pageChipActive]}
+                  activeOpacity={0.8}
+                  onPress={() => setSelectedPageId(item.businessPageId)}
+                >
+                  <Store
+                    size={15}
+                    color={active ? COLORS.surface : COLORS.textMuted}
+                  />
+                  <Text
+                    style={[
+                      styles.pageChipText,
+                      active && styles.pageChipTextActive,
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {item.businessName}
+                  </Text>
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </View>
+      )}
+
+      {loadingOffers ? (
+        <ActivityIndicator color={COLORS.primary} style={{ marginTop: 40 }} />
+      ) : (
+        <>
+          {/* En-tête de liste (hors FlatList pour éviter l'erreur de typage) */}
+          {offers.length > 0 && (
+            <View style={styles.listHeader}>
+              <Text style={styles.listHeaderTitle}>
+                {offers.length} offre{offers.length > 1 ? "s" : ""}
+              </Text>
+              <View style={styles.availablePill}>
+                <View style={styles.availableDot} />
+                <Text style={styles.availableText}>
+                  {availableCount} disponible
+                  {availableCount > 1 ? "s" : ""}
+                </Text>
+              </View>
+            </View>
+          )}
+
+          <FlatList
+            data={offers}
+            keyExtractor={(o) => o.offerId}
+            contentContainerStyle={styles.listContent}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              <View style={styles.emptyState}>
+                <View style={styles.emptyIconWrap}>
+                  <Text style={{ fontSize: 40 }}>🛒</Text>
+                </View>
+                <Text style={styles.emptyTitle}>Aucune offre</Text>
+                <Text style={styles.emptyText}>
+                  Ajoutez votre premier {isProductPage ? "produit" : "service"}{" "}
+                  pour commencer à vendre.
+                </Text>
+              </View>
+            }
+            renderItem={({ item }: { item: any }) => {
+              const available = isProductPage
+                ? (item.stock ?? 0) > 0
+                : item.isAvailable !== false;
+
+              let durationLabel = "";
+              if (!isProductPage) {
+                const unit = item.durationUnit ?? "min";
+                const min = item.durationMin ?? item.duration ?? 0;
+                const max = item.durationMax;
+                durationLabel =
+                  item.durationIsRange && max != null
+                    ? `${min}–${max} ${unit}`
+                    : `${min} ${unit}`;
+              }
+
+              const Icon = isProductPage ? Package : Wrench;
+              const iconColor = isProductPage
+                ? COLORS.primary
+                : COLORS.secondary;
+
+              return (
+                <TouchableOpacity
+                  style={styles.card}
+                  activeOpacity={0.85}
                   onPress={() =>
                     router.push(
-                      `/(entrepreneur)/offers/${item.offerId}/edit?profileId=${profileId}`,
+                      `/(entrepreneur)/offers/${item.offerId}?pageId=${item.businessPageId}`,
                     )
                   }
                 >
-                  <Text style={styles.editText}>Modifier</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-        )}
-      />
+                  {/* Icône type */}
+                  <View
+                    style={[
+                      styles.iconWrap,
+                      { backgroundColor: `${iconColor}15` },
+                    ]}
+                  >
+                    <Icon size={20} color={iconColor} />
+                  </View>
 
-      {/* Bouton flottant pour ajouter une offre */}
-      <Link
-        href={`/(entrepreneur)/offers/create?profileId=${profileId}`}
-        asChild
-      >
-        <TouchableOpacity style={styles.fab}>
-          <Text style={styles.fabText}>+</Text>
+                  {/* Contenu */}
+                  <View style={{ flex: 1 }}>
+                    <View style={styles.cardTopRow}>
+                      <Text style={styles.name} numberOfLines={1}>
+                        {item.name}
+                      </Text>
+                      <View
+                        style={[
+                          styles.statusBadge,
+                          available
+                            ? styles.statusBadgeOn
+                            : styles.statusBadgeOff,
+                        ]}
+                      >
+                        <View
+                          style={[
+                            styles.statusDot,
+                            {
+                              backgroundColor: available
+                                ? COLORS.accent
+                                : COLORS.danger,
+                            },
+                          ]}
+                        />
+                        <Text
+                          style={[
+                            styles.statusText,
+                            {
+                              color: available ? COLORS.accent : COLORS.danger,
+                            },
+                          ]}
+                        >
+                          {available ? "Disponible" : "Indisponible"}
+                        </Text>
+                      </View>
+                    </View>
+
+                    <Text style={styles.meta} numberOfLines={2}>
+                      {item.description}
+                    </Text>
+
+                    <View style={styles.cardBottomRow}>
+                      <Text style={styles.price}>
+                        {Number(item.price).toFixed(2)} {item.currency}
+                      </Text>
+
+                      {isProductPage ? (
+                        <View style={styles.infoPill}>
+                          <Package size={12} color={COLORS.textMuted} />
+                          <Text style={styles.infoPillText}>
+                            Stock: {item.stock ?? 0}
+                          </Text>
+                        </View>
+                      ) : (
+                        <View style={styles.infoPill}>
+                          <Clock size={12} color={COLORS.textMuted} />
+                          <Text style={styles.infoPillText}>
+                            {durationLabel}
+                          </Text>
+                        </View>
+                      )}
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </>
+      )}
+
+      {selectedPageId && (
+        <TouchableOpacity
+          style={styles.fab}
+          activeOpacity={0.9}
+          onPress={() =>
+            router.push(
+              `/(entrepreneur)/offers/create?pageId=${selectedPageId}`,
+            )
+          }
+        >
+          <Plus size={28} color={COLORS.surface} />
         </TouchableOpacity>
-      </Link>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  center: { flex: 1, justifyContent: "center", alignItems: "center" },
-  header: {
-    padding: 24,
-    paddingTop: 60,
+
+  /* Sélecteur de pages */
+  pageSelectorWrap: {
     backgroundColor: COLORS.surface,
-    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+    paddingVertical: 10,
+  },
+  pageSelectorList: {
+    flexGrow: 0,
+    height: 44,
+  },
+  pageSelector: {
+    paddingHorizontal: 20,
+    gap: 10,
     alignItems: "center",
   },
-  backBtn: { marginRight: 16, padding: 8 },
-  backIcon: { fontSize: 24, color: COLORS.text },
-  title: { fontSize: 24, fontWeight: "800", color: COLORS.text },
-
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: 20,
-    marginBottom: 16,
-    shadowColor: "#000",
-    shadowOpacity: 0.05,
-    shadowRadius: 15,
+  pageChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    height: 36,
+    paddingHorizontal: 14,
+    borderRadius: 18,
+    backgroundColor: COLORS.background,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  pageChipActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+    shadowColor: COLORS.primary,
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
     elevation: 3,
-    overflow: "hidden",
   },
-  imageContainer: { width: "100%", height: 140, backgroundColor: "#F1F5F9" },
-  image: { width: "100%", height: "100%", resizeMode: "cover" },
-  imagePlaceholder: { flex: 1, justifyContent: "center", alignItems: "center" },
+  pageChipText: {
+    fontSize: 13,
+    fontFamily: FONTS.medium,
+    color: COLORS.text,
+    maxWidth: 140,
+  },
+  pageChipTextActive: {
+    color: COLORS.surface,
+    fontFamily: FONTS.bold,
+  },
 
-  cardContent: { padding: 16 },
-  cardHeader: {
+  /* En-tête de liste */
+  listHeader: {
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 8,
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingTop: 14,
+    paddingBottom: 6,
   },
-  offerName: {
+  listHeaderTitle: {
+    fontSize: 14,
+    fontFamily: FONTS.semiBold,
+    color: COLORS.text,
+  },
+  availablePill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    backgroundColor: COLORS.surface,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  availableDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: COLORS.accent,
+  },
+  availableText: {
+    fontSize: 12,
+    fontFamily: FONTS.medium,
+    color: COLORS.textMuted,
+  },
+
+  /* Liste */
+  listContent: {
+    paddingHorizontal: 20,
+    paddingBottom: 100,
+    flexGrow: 1,
+  },
+
+  /* Carte d'offre */
+  card: {
+    flexDirection: "row",
+    backgroundColor: COLORS.surface,
+    padding: 16,
+    borderRadius: 18,
+    marginBottom: 12,
+    gap: 12,
+    shadowColor: "#000",
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  iconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  cardTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  name: {
     fontSize: 16,
-    fontWeight: "700",
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     flex: 1,
-    marginRight: 8,
   },
-  badge: {
-    backgroundColor: "#F1F5F9",
+  statusBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  statusBadgeOn: { backgroundColor: `${COLORS.accent}18` },
+  statusBadgeOff: { backgroundColor: `${COLORS.danger}18` },
+  statusDot: { width: 6, height: 6, borderRadius: 3 },
+  statusText: { fontSize: 11, fontFamily: FONTS.semiBold },
+
+  meta: {
+    fontSize: 13,
+    fontFamily: FONTS.regular,
+    color: COLORS.textMuted,
+    marginTop: 4,
+    lineHeight: 18,
+  },
+  cardBottomRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 10,
+  },
+  price: {
+    fontSize: 16,
+    fontFamily: FONTS.bold,
+    color: COLORS.primary,
+  },
+  infoPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: COLORS.background,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
   },
-  badgeText: { fontSize: 11, color: COLORS.textMuted, fontWeight: "700" },
-
-  price: {
-    fontSize: 20,
-    fontWeight: "800",
-    color: COLORS.primary,
-    marginBottom: 12,
+  infoPillText: {
+    fontSize: 11,
+    fontFamily: FONTS.medium,
+    color: COLORS.textMuted,
   },
 
-  cardFooter: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+  /* État vide */
+  emptyState: {
     alignItems: "center",
-    borderTopWidth: 1,
-    borderTopColor: COLORS.border,
-    paddingTop: 12,
+    marginTop: 60,
+    paddingHorizontal: 20,
   },
-  stock: { fontSize: 13, color: COLORS.textMuted, fontWeight: "500" },
-  editBtn: {
-    backgroundColor: "#EEF2FF",
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 8,
-  },
-  editText: { color: COLORS.primary, fontWeight: "700", fontSize: 13 },
-
-  fab: {
-    position: "absolute",
-    bottom: 30,
-    right: 24,
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: COLORS.secondary,
+  emptyIconWrap: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: COLORS.surface,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: COLORS.secondary,
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
-    elevation: 8,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
-  fabText: {
-    color: COLORS.surface,
-    fontSize: 32,
-    fontWeight: "400",
-    marginTop: -4,
-  },
-
-  emptyState: { alignItems: "center", marginTop: 60 },
-  emptyIcon: { fontSize: 64, marginBottom: 16 },
   emptyTitle: {
-    fontSize: 20,
-    fontWeight: "700",
+    fontSize: 18,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 8,
   },
   emptyText: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     textAlign: "center",
-    paddingHorizontal: 20,
+    lineHeight: 20,
+  },
+
+  /* FAB */
+  fab: {
+    position: "absolute",
+    bottom: 30,
+    right: 20,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: COLORS.secondary,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: COLORS.secondary,
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 8,
   },
 });

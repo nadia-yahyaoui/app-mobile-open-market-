@@ -1,65 +1,44 @@
-import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import { Redirect, Stack } from "expo-router";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { BottomNav } from "../../components/common/BottomNav";
+import { ROLES } from "../../constants/roles";
 import { COLORS } from "../../constants/theme";
+import { useAuth } from "../../hooks/use-auth";
 
 export default function AdminLayout() {
+  const { firebaseUser, user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <View style={styles.loader}>
+        <ActivityIndicator size="large" color={COLORS.primary} />
+      </View>
+    );
+  }
+
+  if (!firebaseUser) return <Redirect href="/(auth)/login" />;
+  if (user?.role !== ROLES.ADMIN) return <Redirect href="/home" />;
+
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: COLORS.danger, // Rouge pour l'admin
-        tabBarInactiveTintColor: COLORS.textMuted,
-        tabBarStyle: {
-          borderTopWidth: 0,
-          elevation: 10,
-          shadowColor: "#000",
-          shadowOpacity: 0.05,
-          shadowRadius: 10,
-          height: 60,
-          paddingBottom: 10,
-        },
-      }}
-    >
-      <Tabs.Screen
-        name="dashboard"
-        options={{
-          title: "Vue d'ensemble",
-          tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>📈</Text>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="users"
-        options={{
-          title: "Utilisateurs",
-          tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>👥</Text>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="logs"
-        options={{
-          title: "Logs",
-          tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>📝</Text>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="account"
-        options={{
-          title: "Compte",
-          tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>⚙️</Text>
-          ),
-        }}
-      />
-      {/* Écrans cachés */}
-      <Tabs.Screen name="user/[id]" options={{ href: null }} />
-      <Tabs.Screen name="business-profiles" options={{ href: null }} />
-      <Tabs.Screen name="business-profile/[id]" options={{ href: null }} />
-    </Tabs>
+    <View style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="dashboard" />
+        <Stack.Screen name="users" />
+        <Stack.Screen name="business-pages" />
+        <Stack.Screen name="history" />
+        <Stack.Screen name="account" />
+        <Stack.Screen name="user/[id]" />
+      </Stack>
+      <BottomNav />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  loader: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.background,
+  },
+});

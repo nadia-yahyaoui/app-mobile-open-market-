@@ -1,4 +1,10 @@
-import { doc, getDoc, serverTimestamp, updateDoc } from "firebase/firestore";
+import {
+  deleteDoc,
+  doc,
+  getDoc,
+  serverTimestamp,
+  updateDoc,
+} from "firebase/firestore";
 import { User } from "../types/user";
 import { db } from "./firebase";
 
@@ -12,4 +18,8 @@ export async function updateUser(uid: string, data: Partial<User>) {
     ...data,
     updatedAt: serverTimestamp(),
   });
+}
+
+export async function deleteUserDoc(uid: string) {
+  await deleteDoc(doc(db, "users", uid));
 }

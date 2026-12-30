@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-    getClientOrders,
-    getOrder,
-    getOwnerOrders,
-    getProfileOrders,
+  getClientOrders,
+  getOrder,
+  getOwnerOrders,
+  getPageOrders,
 } from "../services/orders.service";
 import { Order } from "../types/order";
+import { useAuth } from "./use-auth";
 
 export function useClientOrders(clientId?: string) {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -27,19 +28,24 @@ export function useClientOrders(clientId?: string) {
   return { orders, loading, refresh };
 }
 
-export function useProfileOrders(profileId?: string) {
+export function usePageOrders(pageId?: string) {
+  const { user } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    if (!profileId) return;
+    if (!pageId || !user?.uid) {
+      setOrders([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
-      setOrders(await getProfileOrders(profileId));
+      setOrders(await getPageOrders(pageId, user.uid));
     } finally {
       setLoading(false);
     }
-  }, [profileId]);
+  }, [pageId, user?.uid]);
 
   useEffect(() => {
     refresh();
