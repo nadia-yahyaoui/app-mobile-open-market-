@@ -54,3 +54,31 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## commande git
+
+# 1. État
+
+git status
+
+# 2. Vérifier .gitignore (manuellement)
+
+# 3. Vérifier secrets
+
+git ls-files | Select-String -Pattern "\.env|serviceAccountKey|node_modules"
+
+# 4. Ajouter
+
+git add .
+
+# 5. Vérifier
+
+git status
+
+# 6. Commit
+
+git commit -m "feat: admin panel with Brevo email integration"
+
+# 7. Push
+
+git push -u origin main
